@@ -41,6 +41,7 @@ class Item:
     clock_checked: bool = True  # False when times come from a clock nobody has compared
     media: str | None = None    # the original recording, when the text is a transcript of it
     media_sha256: str | None = None
+    read_by: str = ""           # who turned the recording into text
 
 
 def split(evidence_id: str, text: str) -> list[Segment]:
@@ -75,7 +76,7 @@ class Vault:
         return path
 
     def add(self, name: str, kind: str, text: str, note: str = "", clock_checked: bool = True,
-            media: tuple[str, bytes] | None = None) -> Item:
+            media: tuple[str, bytes] | None = None, read_by: str = "") -> Item:
         if kind not in KINDS:
             raise ValueError(f"unknown kind of evidence: {kind}")
         eid = f"E{len(self.items) + 1}"
@@ -84,7 +85,7 @@ class Vault:
             raise ValueError(f"{name}: no readable text found")
         data = text.encode()
         item = Item(eid, Path(name).name, kind, sha256(data), str(self._store(eid, "x.txt", data)),
-                    segments, note, clock_checked)
+                    segments, note, clock_checked, read_by=read_by)
         if media:
             item.media = str(self._store(f"{eid}_media", *media))
             item.media_sha256 = sha256(media[1])

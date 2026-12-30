@@ -22,7 +22,7 @@ def make(tmp_path):
         queue, sent, waits, went, paths = list(replies), [], [], [], []
 
         def handler(request):
-            sent.append(json.loads(request.content))
+            sent.append(json.loads(request.content) if "json" in request.headers["content-type"] else request.content)
             went.append((request.url.host, request.headers["authorization"]))
             paths.append(request.url.path)
             r = queue.pop(0)
@@ -191,3 +191,29 @@ def test_models_that_ignore_the_low_setting_have_long_thinking_switched_off(make
 def test_the_two_ais_come_from_different_makers_unless_told_otherwise(make):
     models = make(env={"MAIN_MODEL": "", "SKEPTIC_MODEL": ""}).models
     assert models == {"main": "vertex/zai-org/glm-5.2-maas", "skeptic": "vertex/deepseek-ai/deepseek-v4.1-flash-maas"}
+
+
+# --- pictures and sound ----------------------------------------------------
+
+def test_pictures_go_along_with_their_labels(make):
+    llm = make(reply(GOOD), env={"VERTEX_TOKEN": "t", "VERTEX_PROJECT": "p"})
+    assert llm.ask("eyes", "video", "s", "Look.", SCHEMA, pictures=[("Second 3:", b"abc")]) == GOOD
+    content = llm.sent[0]["messages"][1]["content"]
+    assert content[0]["text"].startswith("Look.") and content[1] == {"type": "text", "text": "Second 3:"}
+    assert content[2]["image_url"]["url"] == "data:image/jpeg;base64,YWJj" and "gemma" in llm.sent[0]["model"]
+
+
+def heard(*segments):
+    return httpx.Response(200, json={"segments": [{"start": a, "text": t, "no_speech_prob": p} for a, t, p in segments]})
+
+
+def test_speech_comes_back_with_its_seconds_and_silence_is_left_out(make):
+    llm = make(heard((3.2, " Where were you? ", 0.02), (9.0, "Thank you.", 0.93), (11, " ", 0.1)))
+    assert llm.hear("audio", b"sound") == [(3.2, "Where were you?")]
+    assert llm.paths == ["/openai/v1/audio/transcriptions"] and b"whisper-large-v3" in llm.sent[0] and b"sound" in llm.sent[0]
+    assert "AI call" in str(events(llm))
+
+
+def test_an_answer_without_speech_segments_is_a_failed_step(make):
+    with pytest.raises(StepFailed):
+        make(httpx.Response(200, json={"text": "hello"})).hear("audio", b"sound")

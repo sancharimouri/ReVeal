@@ -16,8 +16,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import engine, guidance
-from .audit import Audit, verify
+from . import engine, guidance, readers
+from .audit import Audit, sha256, verify
 from .evidence import KINDS, Vault
 from .llm import Llm, StepFailed
 
@@ -29,6 +29,7 @@ SITE = ROOT / "frontend" / "dist"
 MOST_CASES = 60         # the oldest are deleted
 MOST_LIVE_RUNS = 40     # until the server restarts, so that a leaked code cannot use up the budget
 MOST_TEXT = 200_000     # bytes
+MOST_MEDIA = 20_000_000   # bytes
 TEXT_FILES = {".txt", ".md", ".csv"}
 
 app = FastAPI(title="RE:VEAL", docs_url=None, redoc_url=None, openapi_url=None)
@@ -60,7 +61,9 @@ class Case:
             self.result, self.decisions = state["result"], state["decisions"]
 
     def add_demo(self, e: dict) -> None:
-        self.vault.add(e["name"], e["kind"], (SHIPPED[self.name] / e["file"]).read_text("utf-8"), e.get("note", ""), e.get("clock_checked", True))
+        folder = SHIPPED[self.name]
+        media = (e["media"], (folder / e["media"]).read_bytes()) if e.get("media") else None
+        self.vault.add(e["name"], e["kind"], (folder / e["file"]).read_text("utf-8"), e.get("note", ""), e.get("clock_checked", True), media)
 
     def save(self) -> None:
         part = self.folder / "state.part"
@@ -128,7 +131,7 @@ def show_case(request: Request, response: Response) -> dict:
     with c.lock:
         return {"title": c.about["title"], "notice": c.about["notice"], "kinds": KINDS,
                 "evidence": [{"id": i.id, "name": i.name, "kind": i.kind, "sha256": i.sha256, "note": i.note, "clock_checked": i.clock_checked,
-                              "media": bool(i.media), "segments": [vars(s) for s in i.segments]} for i in c.vault.items.values()],
+                              "media": bool(i.media), "media_sha256": i.media_sha256, "read_by": i.read_by, "segments": [vars(s) for s in i.segments]} for i in c.vault.items.values()],
                 "open": c.name, "cases": [{"id": k, "label": json.loads((p / "case.json").read_text("utf-8"))["label"]} for k, p in SHIPPED.items()],
                 "letter": {**letter, "added": any(i.name == letter["name"] for i in c.vault.items.values())}
                 if (letter := c.about.get("upload_during_demo")) else None,
@@ -159,11 +162,14 @@ def open_case(which: str, request: Request, response: Response) -> dict:
 # --- evidence --------------------------------------------------------------
 
 @app.post("/api/evidence")
-def add_evidence(request: Request, response: Response, file: UploadFile, kind: str = Form(), name: str = Form("")) -> dict:
+def add_evidence(request: Request, response: Response, file: UploadFile, kind: str = Form(), name: str = Form(""),
+                 lines: str = Form("", max_length=MOST_TEXT), person: str = Form("", max_length=80), code: str = Form("", max_length=200), clock: str = Form("")) -> dict:
     c = case_of(request, response)
+    if readers.kind(file.filename or ""):
+        return _add_recording(c, file, name, lines, person.strip(), code, bool(clock))
     data = file.file.read(MOST_TEXT + 1)
     if Path(file.filename or "").suffix.lower() not in TEXT_FILES:
-        raise HTTPException(400, "Only text files can be added: .txt, .md or .csv.")
+        raise HTTPException(400, "This kind of file cannot be added. Use .txt, .md or .csv for text, .mp4, .mov or .webm for video, and .mp3, .m4a, .wav, .ogg or .opus for sound.")
     if len(data) > MOST_TEXT:
         raise HTTPException(400, f"The file is too large. The limit is {MOST_TEXT // 1000} KB of text.")
     try:
@@ -177,6 +183,60 @@ def add_evidence(request: Request, response: Response, file: UploadFile, kind: s
         except ValueError as e:
             raise HTTPException(400, str(e))
     return {"id": item.id, "held": sum(s.held for s in item.segments)}
+
+
+def _recording(file: UploadFile, code: str) -> bytes:
+    _allow(code)
+    if not readers.kind(file.filename or ""):
+        raise HTTPException(400, "This is not a recording we can read. Use .mp4, .mov, .webm, .mp3, .m4a, .wav, .ogg or .opus.")
+    data = file.file.read(MOST_MEDIA + 1)
+    if len(data) > MOST_MEDIA:
+        raise HTTPException(400, f"The recording is too large. The limit is {MOST_MEDIA // 1_000_000} MB.")
+    return data
+
+
+@app.post("/api/recording/read")
+def read_recording(request: Request, response: Response, file: UploadFile, code: str = Form("", max_length=200)) -> dict:
+    """A draft for a person to check. Nothing is locked here."""
+    c = case_of(request, response)
+    data = _recording(file, code)
+    _take_live_turn()
+    try:
+        live["runs"] += 1
+        lines = readers.read(Llm(c.audit), file.filename, data)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except StepFailed as e:
+        raise HTTPException(502, f"The recording could not be read. {e}"[:300])
+    finally:
+        live["busy"].release()
+    c.audit.log("lines drafted by AI", media_sha256=sha256(data), lines_sha256=sha256(lines))
+    return {"lines": lines}
+
+
+def _add_recording(c: Case, file: UploadFile, name: str, lines: str, person: str, code: str, clock: bool) -> dict:
+    data = _recording(file, code)
+    lines = lines.replace("\r\n", "\n").strip()
+    if not person:
+        raise HTTPException(400, "Write the name of the person who checked the lines.")
+    if not readers.timed(lines):
+        raise HTTPException(400, "Every line must start with its time, such as [00:42].")
+    with c.lock:
+        c.busy()
+        drafts = [e["lines_sha256"] for e in c.entries() if e["event"] == "lines drafted by AI" and e["media_sha256"] == sha256(data)]
+        read_by = f"Written down by AI, then checked by {person}." if drafts else f"Written down by {person}."
+        item = c.vault.add((name.strip() or file.filename)[:80], readers.kind(file.filename), lines,
+                           clock_checked=clock, media=(file.filename, data), read_by=read_by)
+        c.audit.log("lines checked", evidence=item.id, by=person, drafted_by_ai=bool(drafts), changed=bool(drafts) and sha256(lines) not in drafts)
+    return {"id": item.id, "held": sum(s.held for s in item.segments)}
+
+
+@app.get("/api/evidence/{evidence_id}/media")
+def play(evidence_id: str, request: Request, response: Response) -> FileResponse:
+    item = case_of(request, response).vault.items.get(evidence_id)
+    if not item or not item.media:
+        raise HTTPException(404, "There is no recording with that number.")
+    return FileResponse(item.media, media_type=readers.MEDIA[Path(item.media).suffix][0], headers={"X-Content-Type-Options": "nosniff"})
 
 
 @app.post("/api/evidence/letter")
@@ -223,6 +283,20 @@ class Start(BaseModel):
     code: str = Field("", max_length=200)
 
 
+def _allow(given: str) -> None:
+    code = os.environ.get("ACCESS_CODE", "")
+    if not code or not secrets.compare_digest(given.encode(), code.encode()):
+        raise HTTPException(403, "That access code is not right. The saved run works without one.")
+
+
+def _take_live_turn() -> None:
+    """Whoever takes a turn must release live["busy"] afterwards."""
+    if live["runs"] >= MOST_LIVE_RUNS:
+        raise HTTPException(429, "The limit for live runs has been reached. The saved run still works.")
+    if not live["busy"].acquire(blocking=False):
+        raise HTTPException(409, "Another live run is going on. Try again in a minute.")
+
+
 @app.post("/api/run")
 def start(body: Start, request: Request, response: Response) -> dict:
     c = case_of(request, response)
@@ -234,13 +308,8 @@ def start(body: Start, request: Request, response: Response) -> dict:
             c.finish(found, "saved", c.version())
             c.run = {"state": "done", "step": None, "problem": None}
         return c.run
-    code = os.environ.get("ACCESS_CODE", "")
-    if not code or not secrets.compare_digest(body.code.encode(), code.encode()):
-        raise HTTPException(403, "That access code is not right. The saved run works without one.")
-    if live["runs"] >= MOST_LIVE_RUNS:
-        raise HTTPException(429, "The limit for live runs has been reached. The saved run still works.")
-    if not live["busy"].acquire(blocking=False):
-        raise HTTPException(409, "Another live run is going on. Try again in a minute.")
+    _allow(body.code)
+    _take_live_turn()
     try:
         with c.lock:
             c.busy()

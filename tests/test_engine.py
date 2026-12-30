@@ -732,6 +732,13 @@ def test_a_link_that_admits_it_shows_nothing_is_not_counted(vault):
     assert _status_with(vault, empty, _link("contradicts", "E5", CALL)) == "disputed"
 
 
+def test_a_hint_the_ai_itself_calls_indirect_counts_for_neither_side(vault):
+    camera, call = _link("contradicts", "E4", CCTV), _link("contradicts", "E5", CALL)
+    reason = "There is no such call, which indirectly bears on the timing."
+    assert _status_with(vault, camera, {**call, "reason": reason}) == "disputed"
+    assert _status_with(vault, camera, call, {**_link("supports", "E2", KEY), "reason": reason}) == "contradicted"
+
+
 @pytest.mark.parametrize("text", ["The owner fabricated the report.", "Two people falsely accused the uncle.", "The unit head lied about the call.",
                                   "The story was made up to cover up the theft."])
 def test_nobody_is_called_a_liar(vault, text):

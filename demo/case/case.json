@@ -1,14 +1,14 @@
 {
   "label": "Invented case",
   "title": "Theft at Nandi Mobile Point",
-  "notice": "Fictional case for demonstration. All people, places and numbers are invented.",
+  "notice": "Fictional case for demonstration. All people, places and numbers are invented. The video is drawn and the voices are computer voices.",
   "district": "delhi",
   "evidence": [
     {"file": "E1_fir.txt", "name": "First Information Report", "kind": "fir"},
     {"file": "E2_owner_statement.txt", "name": "Owner's statement", "kind": "statement"},
     {"file": "E3_guard_statement.txt", "name": "Night guard's statement", "kind": "statement"},
-    {"file": "E4_cctv_transcript.txt", "name": "CCTV recording", "kind": "video", "note": "Nobody has compared this camera's clock with a correct clock.", "clock_checked": false},
-    {"file": "E5_call_transcript.txt", "name": "Recorded phone call", "kind": "audio", "note": "The time comes from the owner's phone call log.", "clock_checked": true},
+    {"file": "E4_cctv_transcript.txt", "media": "E4_cctv.mp4", "name": "CCTV recording", "kind": "video", "note": "Nobody has compared this camera's clock with a correct clock.", "clock_checked": false},
+    {"file": "E5_call_transcript.txt", "media": "E5_call.mp3", "name": "Recorded phone call", "kind": "audio", "note": "The time comes from the owner's phone call log.", "clock_checked": true},
     {"file": "E6_stock_register.txt", "name": "Stock register", "kind": "document"}
   ],
   "upload_during_demo": {"file": "E7_anonymous_letter.txt", "name": "Anonymous letter", "kind": "anonymous"}

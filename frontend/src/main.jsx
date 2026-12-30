@@ -96,6 +96,7 @@ function Main() {
     close: () => setSource(null),
     addLetter: () => act(async () => { const r = await post('evidence/letter'); setSource({ id: r.id, hits: [] }) }),
     addFile: (form) => act(async () => { const r = await send('evidence', form); setSource({ id: r.id, hits: [] }) }),
+    readRecording: (form) => act(() => send('recording/read', form)),
     release: (id, person) => act(() => post(`segments/${id}/release`, { person })),
     decide: (id, decision, note) => act(() => post(`findings/${id}/decision`, { decision, officer, note })),
   }

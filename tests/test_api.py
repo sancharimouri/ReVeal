@@ -138,6 +138,88 @@ def test_a_file_we_cannot_use_is_refused_in_plain_words(web, data, name, kind):
     assert len(web.get("/api/case").json()["evidence"]) == 6
 
 
+# --- recordings -------------------------------------------------------------
+
+LINES = "[00:00] The chair is empty.\n[00:20] A person lifts the shutter."
+
+
+def read_it(web, data=b"film", name="gate.mp4", code="right-code"):
+    return web.post("/api/recording/read", files={"file": (name, data)}, data={"code": code})
+
+
+def lock(web, lines=LINES, name="gate.mp4", person="SI Das", code="right-code", data=b"film", **more):
+    return web.post("/api/evidence", files={"file": (name, data)}, data={"kind": "document", "name": "Gate camera", "lines": lines, "person": person, "code": code, **more})
+
+
+@pytest.fixture
+def reader(monkeypatch):
+    monkeypatch.setattr(api.readers, "read", lambda ai, name, data: LINES)
+
+
+def test_the_ai_only_drafts_the_lines_and_nothing_is_locked_yet(web, reader):
+    r = read_it(web)
+    assert r.status_code == 200 and r.json()["lines"] == LINES
+    assert len(web.get("/api/case").json()["evidence"]) == 6
+
+
+def test_a_recording_is_locked_with_the_lines_a_named_person_checked(web, reader):
+    read_it(web)
+    assert lock(web).status_code == 200
+    item = web.get("/api/case").json()["evidence"][-1]
+    assert item["kind"] == "video" and item["media"] and [s["start"] for s in item["segments"]] == [0, 20]
+    assert item["read_by"].endswith("then checked by SI Das.") and "AI" in item["read_by"] and item["clock_checked"] is False
+    entry = next(e for e in web.get("/api/log").json()["entries"] if e["event"] == "lines checked")
+    assert entry["by"] == "SI Das" and entry["drafted_by_ai"] is True and entry["changed"] is False
+
+
+def test_the_log_says_when_the_person_changed_the_lines_or_wrote_them_alone(web, reader):
+    lock(web, data=b"other film")
+    read_it(web)
+    lock(web, LINES + "\n[00:30] The person leaves.", clock="yes")
+    alone, changed = [e for e in web.get("/api/log").json()["entries"] if e["event"] == "lines checked"]
+    assert (alone["drafted_by_ai"], changed["drafted_by_ai"], changed["changed"]) == (False, True, True)
+    items = web.get("/api/case").json()["evidence"]
+    assert "AI" not in items[-2]["read_by"] and items[-1]["clock_checked"] is True
+
+
+@pytest.mark.parametrize("change, status", [({"lines": "no times here"}, 400), ({"lines": ""}, 400), ({"person": " "}, 400), ({"code": "wrong"}, 403), ({"name": "gate.exe"}, 400)])
+def test_a_recording_is_refused_without_lines_a_name_or_the_code(web, reader, change, status):
+    assert lock(web, **change).status_code == status and len(web.get("/api/case").json()["evidence"]) == 6
+
+
+def test_reading_needs_the_code_counts_as_a_live_run_and_has_a_size_limit(web, reader, monkeypatch):
+    assert read_it(web, code="wrong").status_code == 403 and read_it(web, name="a.txt").status_code == 400
+    monkeypatch.setattr(api, "MOST_MEDIA", 3)
+    assert read_it(web).status_code == 400 and lock(web).status_code == 400
+    monkeypatch.setattr(api, "MOST_LIVE_RUNS", 1)
+    assert read_it(web, b"abc").status_code == 200 and read_it(web, b"abc").status_code == 429
+
+
+def test_a_reading_that_fails_says_why_and_the_next_one_still_works(web, monkeypatch):
+    def fail(problem):
+        def read(*a):
+            raise problem
+        monkeypatch.setattr(api.readers, "read", read)
+    fail(ValueError("The recording is too long."))
+    assert read_it(web).status_code == 400 and "too long" in read_it(web).json()["detail"]
+    fail(StepFailed("video: the AI service answered 503"))
+    assert read_it(web).status_code == 502
+    monkeypatch.setattr(api.readers, "read", lambda *a: LINES)
+    assert read_it(web).status_code == 200
+
+
+def test_a_recording_can_be_played_from_any_second_and_only_from_the_own_case(web, reader, app):
+    lock(web, data=b"0123456789")
+    r = web.get("/api/evidence/E7/media", headers={"Range": "bytes=2-4"})
+    assert r.status_code == 206 and r.content == b"234" and r.headers["content-type"] == "video/mp4" and r.headers["x-content-type-options"] == "nosniff"
+    assert web.get("/api/evidence/E1/media").status_code == 404 and invented(app).get("/api/evidence/E7/media").status_code == 404
+
+
+def test_the_invented_case_ships_with_its_two_recordings(web):
+    assert [e["id"] for e in web.get("/api/case").json()["evidence"] if e["media"]] == ["E4", "E5"]
+    assert all(web.get(f"/api/evidence/{e}/media").status_code == 200 for e in ("E4", "E5"))
+
+
 # --- running ---------------------------------------------------------------
 
 @pytest.mark.parametrize("code", ["", "wrong", "RIGHT-CODE", "अ"])
@@ -259,7 +341,7 @@ def test_the_tamper_test_breaks_a_copy_and_leaves_the_real_log_alone(web):
 
 def test_the_originals_can_be_checked_again(web):
     web.get("/api/case")
-    assert web.get("/api/evidence/check").json() == {"ok": True, "checked": 6, "changed": []}
+    assert web.get("/api/evidence/check").json() == {"ok": True, "checked": 8, "changed": []}
 
 
 def test_starting_again_gives_a_fresh_case(web):

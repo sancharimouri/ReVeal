@@ -121,7 +121,7 @@ export function Report() {
       {r.cautions.length > 0 && <section><h2>Check before relying on this</h2>{r.cautions.map((c) => <p key={c.evidence_id}>{c.text}</p>)}</section>}
       <section>
         <h2>Evidence examined</h2>
-        <table><tbody>{data.evidence.map((e) => <tr key={e.id}><th scope="row">{e.name}</th><td className="hash">{e.sha256}</td></tr>)}</tbody></table>
+        <table><tbody>{data.evidence.map((e) => <tr key={e.id}><th scope="row">{e.name}</th><td className="hash">{e.sha256}{e.media_sha256 && <><br />Recording: {e.media_sha256}</>}</td></tr>)}</tbody></table>
       </section>
       <section className="ai-use">
         <h2>How AI was used</h2>
@@ -131,6 +131,7 @@ export function Report() {
           <li>Ordinary code, not AI, checked {r.stats.quotes_checked} quotes word for word, rejected {r.stats.quotes_rejected}, and set every label.</li>
           <li>{r.mode === 'saved' ? `This is a saved run from ${when(r.made)}, shown again without calling any AI.` : `This was a live run, finished ${when(r.made)}.`}</li>
           <li>{held.length ? `The AI did not read: ${held.join('; ')}. Those passages gave it orders.` : 'No passage was held back from the AI.'}</li>
+          {data.evidence.filter((e) => e.read_by).map((e) => <li key={e.id}>{e.name}: {e.read_by}</li>)}
           <li>AI did not name a suspect, rate any person, or write any next steps.</li>
         </ul>
         <h3>What each label means</h3>

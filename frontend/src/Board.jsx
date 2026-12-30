@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { RECORDINGS, STATUS, useApp } from './parts.jsx'
+import { Player, RECORDINGS, STATUS, useApp } from './parts.jsx'
 
 /** The night in order. What was recorded stands above the line, what people stated stands below it. */
 function Night({ result }) {
@@ -50,9 +50,49 @@ function Night({ result }) {
   )
 }
 
+const isVideo = (f) => /\.(mp4|mov|webm)$/i.test(f.name)
+const isRecording = (f) => isVideo(f) || /\.(mp3|m4a|wav|ogg|opus)$/i.test(f.name)
+
+/** The AI drafts the lines. A person plays the recording, corrects them and signs. */
+function Recording({ file }) {
+  const { readRecording, busy } = useApp()
+  const [lines, setLines] = useState('')
+  const [reading, setReading] = useState(false)
+  const [url, setUrl] = useState(null)
+  useEffect(() => {
+    const made = URL.createObjectURL(file)
+    setUrl(made)
+    return () => URL.revokeObjectURL(made)
+  }, [file])
+  const read = async (e) => {
+    const form = new FormData()
+    form.set('file', file)
+    form.set('code', e.target.form.code.value)
+    setReading(true)
+    const draft = await readRecording(form)
+    setReading(false)
+    if (draft) setLines(draft.lines)
+  }
+  return (
+    <>
+      {url && <Player video={isVideo(file)} src={url} aria-label="The recording you chose" />}
+      <label>Access code <input name="code" type="password" autoComplete="off" required /></label>
+      <button type="button" className="second" disabled={busy} onClick={read}>{reading ? 'Reading the recording' : 'Let the AI write a draft'}</button>
+      <label>What is seen and heard, one line for each moment
+        <textarea name="lines" rows="9" required value={lines} onChange={(e) => setLines(e.target.value)} placeholder="[00:42] A person lifts the shutter." />
+      </label>
+      <p className="hint">The AI looks at still pictures some seconds apart, so it can miss things or get them wrong. It does not know who is speaking. Play the recording and correct every line.</p>
+      <label className="tick"><input type="checkbox" name="clock" value="yes" /> The clock was compared with a correct clock</label>
+      <label>Checked by <input name="person" maxLength="80" required /></label>
+    </>
+  )
+}
+
 function Add() {
   const { data, addLetter, addFile, busy } = useApp()
   const [shown, setShown] = useState(false)
+  const [file, setFile] = useState(null)
+  const recording = file && isRecording(file)
   return (
     <div className="add">
       {data.letter && !data.letter.added && (
@@ -61,17 +101,19 @@ function Add() {
           <button onClick={addLetter} disabled={busy}>Add the letter</button>
         </div>
       )}
-      <button className="plain" onClick={() => setShown(!shown)} aria-expanded={shown}>Add another document</button>
+      <button className="plain" onClick={() => setShown(!shown)} aria-expanded={shown}>Add a document or recording</button>
       {shown && (
-        <form onSubmit={async (e) => { e.preventDefault(); if (await addFile(new FormData(e.target))) setShown(false) }}>
-          <label>Text file <input type="file" name="file" accept=".txt,.md,.csv" required /></label>
+        <form onSubmit={async (e) => { e.preventDefault(); if (await addFile(new FormData(e.target))) { setShown(false); setFile(null) } }}>
+          <label>Text, video or sound <input type="file" name="file" accept={`.txt,.md,.csv${data.live ? ',.mp4,.mov,.webm,.mp3,.m4a,.wav,.ogg,.opus' : ''}`} onChange={(e) => setFile(e.target.files[0] ?? null)} required /></label>
           <label>Name <input name="name" maxLength="80" required /></label>
-          <label>Kind
-            <select name="kind" defaultValue="document">
-              {Object.entries(data.kinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-          </label>
-          <p className="hint">Use invented or public text only. A live run sends it to an AI service.</p>
+          {recording ? <><input type="hidden" name="kind" value="video" /><Recording key={`${file.name}${file.lastModified}`} file={file} /></> : (
+            <label>Kind
+              <select name="kind" defaultValue="document">
+                {Object.entries(data.kinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </label>
+          )}
+          <p className="hint">Use invented or public material only. {recording ? 'A draft and a live run send it to AI services.' : 'A live run sends it to an AI service.'}</p>
           <button disabled={busy}>Lock and add</button>
         </form>
       )}

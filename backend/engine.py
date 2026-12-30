@@ -47,7 +47,7 @@ _ACCUSES = re.compile(
 
 _LYING = re.compile(r"\b(lied|liars?|lying|fabricat\w+|falsif\w+|falsely (accus|claim)\w+|made (it |this |that )?up|cover(ed|ing)?[- ]up|conspir\w+)\b", re.I)
 _EMPTY = re.compile(r"\bneither supports? nor contradicts?\b|\b(does|do) not directly (contradict|support|address)\b"
-                    r"|\b(does|do) not (directly )?establish\b", re.I)
+                    r"|\b(does|do) not (directly )?establish\b|\bindirect(ly)?\b", re.I)
 
 _UNSEEN = re.compile(r"\b(cannot|can't|could not|couldn't) be (made out|seen|read|heard|identified|recogni[sz]ed)\b", re.I)
 _NO_SUPPORT = re.compile(r"\b(does|do|did) not (directly )?(confirm|support|corroborate|prove)\b", re.I)

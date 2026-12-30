@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useRef } from 'react'
 
+export const Player = ({ video, ...rest }) => (video ? <video controls playsInline preload="metadata" {...rest} /> : <audio controls preload="metadata" {...rest} />)
+
 export const App = createContext(null)
 export const useApp = () => useContext(App)
 
@@ -51,10 +53,17 @@ function Marked({ text, hits }) {
 export function Source() {
   const { source, evidence, close, release, busy } = useApp()
   const first = useRef(null)
+  const player = useRef(null)
+  const item = source && evidence[source.id]
+  const at = item?.segments.find((s) => source.hits.some((h) => h.segment_id === s.id))
   useEffect(() => {
     first.current?.scrollIntoView({ block: 'nearest' })
+    if (at && player.current) player.current.currentTime = at.start
   }, [source])
-  const item = source && evidence[source.id]
+  const play = (second) => {
+    player.current.currentTime = second
+    player.current.play().catch(() => {}) // a browser may refuse to start sound by itself; the player still stands at the right second
+  }
   if (!item) {
     return (
       <aside className="source empty">
@@ -62,7 +71,6 @@ export function Source() {
       </aside>
     )
   }
-  const at = item.segments.find((s) => source.hits.some((h) => h.segment_id === s.id))?.id
   return (
     <aside className="source" aria-label="Source document">
       <header>
@@ -70,12 +78,16 @@ export function Source() {
         <button className="plain" onClick={close}>Close</button>
       </header>
       {item.note && <p className={item.clock_checked ? 'note' : 'note warn'}>{item.note}</p>}
+      {item.media && <Player key={item.id} ref={player} video={item.kind === 'video'} src={`/api/evidence/${item.id}/media`} aria-label={item.name} />}
+      {item.read_by && <p className="note">{item.read_by}</p>}
       <div className="paper">
         {item.segments.map((s) => {
           const hits = source.hits.filter((h) => h.segment_id === s.id)
           return (
-            <div key={s.id} className={`segment ${s.held ? 'held' : ''} ${hits.length ? 'hit' : ''}`} ref={s.id === at ? first : null}>
-              <span className="where">{RECORDINGS.includes(item.kind) ? s.where : s.id}</span>
+            <div key={s.id} className={`segment ${s.held ? 'held' : ''} ${hits.length ? 'hit' : ''}`} ref={s === at ? first : null}>
+              {item.media
+                ? <button type="button" className="where jump" onClick={() => play(s.start)} aria-label={`Play from ${s.where}`}>{s.where}</button>
+                : <span className="where">{RECORDINGS.includes(item.kind) ? s.where : s.id}</span>}
               {s.held ? (
                 <div>
                   <p>{s.text}</p>

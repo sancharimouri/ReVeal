@@ -2,6 +2,7 @@
 
 A failed step is always reported as failed, never as "nothing found".
 """
+import base64
 import json
 import os
 import time
@@ -21,6 +22,7 @@ SERVICES = {
 # service/model. The two come from different makers, so they are less likely to share a mistake.
 MAIN = "vertex/zai-org/glm-5.2-maas"
 SKEPTIC = "vertex/deepseek-ai/deepseek-v4.1-flash-maas"
+READERS = {"eyes": "vertex/google/gemma-4-26b-a4b-it-maas", "ears": "groq/whisper-large-v3"}  # they only draft what a person then checks
 LONGEST_WAIT = 90  # seconds. A longer wait means the daily limit is used up.
 TYPES = {"string": str, "boolean": bool, "integer": int, "object": dict, "array": list}
 
@@ -67,12 +69,14 @@ class Llm:
         self.audit, self.sleep, self.cache = audit, sleep, cache
         self.http = httpx.Client(timeout=45, transport=transport)  # normal answers take up to 30 seconds
 
-    def ask(self, role: str, step: str, system: str, user: str, schema: dict) -> dict:
-        model = self.models[role]
+    def ask(self, role: str, step: str, system: str, user: str, schema: dict, pictures: list[tuple[str, bytes]] = ()) -> dict:
+        model = self.models.get(role) or READERS[role]
         service, name = model.split("/", 1)
         if service == "vertex":  # its server forces the format without showing it to the AI, which then often returns an empty list
             user += "\n\nAnswer with one JSON object that matches this schema, and nothing else:\n" + json.dumps(schema)
-        body = {"model": name, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        content = user if not pictures else [{"type": "text", "text": user}] + [part for label, jpeg in pictures for part in (
+            {"type": "text", "text": label}, {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(jpeg).decode()}"}})]
+        body = {"model": name, "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
                 "temperature": 0, "reasoning_effort": "low",
                 "response_format": {"type": "json_schema",
                                     "json_schema": {"name": "answer", "strict": True, "schema": schema}}}
@@ -90,7 +94,7 @@ class Llm:
         problem = ""
         for _ in range(2):  # a broken answer is asked for once more
             started = time.monotonic()
-            data = self._send(step, service, body)
+            data = self._send(step, service, "chat/completions", json=body)
             usage = data.get("usage") or {}
             try:
                 answer = json.loads(data["choices"][0]["message"]["content"])
@@ -108,11 +112,23 @@ class Llm:
                 return answer
         raise self._failed(step, problem)
 
+    def hear(self, step: str, sound: bytes) -> list[tuple[float, str]]:
+        """Speech with the second at which it starts. Whisper invents words in silence, so doubtful parts are left out."""
+        service, name = READERS["ears"].split("/", 1)
+        started = time.monotonic()
+        data = self._send(step, service, "audio/transcriptions", files={"file": ("sound.mp3", sound)},
+                          data={"model": name, "response_format": "verbose_json", "temperature": "0"})
+        self.audit.log("AI call", step=step, model=READERS["ears"], seconds=round(time.monotonic() - started, 1), question=sha256(sound))
+        try:
+            return [(float(s["start"]), s["text"].strip()) for s in data["segments"] if s["text"].strip() and s["no_speech_prob"] < 0.6]
+        except (KeyError, TypeError, ValueError):
+            raise self._failed(step, "the answer was not a transcript")
+
     def _failed(self, step: str, why: str) -> StepFailed:
         self.audit.log("AI step failed", step=step, why=why)
         return StepFailed(f"{step}: {why}")
 
-    def _send(self, step: str, service: str, body: dict) -> dict:
+    def _send(self, step: str, service: str, path: str, **what) -> dict:
         url, key_name = SERVICES[service]
         if not (key := self.env.get(key_name)):
             raise self._failed(step, f"{key_name} is not set")
@@ -122,7 +138,7 @@ class Llm:
         why, slow = "", 0
         for attempt in range(6):
             try:
-                r = self.http.post(f"{url}/chat/completions", json=body, headers={"Authorization": f"Bearer {key}"})
+                r = self.http.post(f"{url}/{path}", **what, headers={"Authorization": f"Bearer {key}"})
             except httpx.HTTPError as e:
                 why = f"could not reach the AI service ({type(e).__name__})"
                 self.audit.log("AI service trouble", step=step, why=why)
