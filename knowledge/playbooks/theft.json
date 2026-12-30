@@ -1,0 +1,77 @@
+{
+  "name": "Theft",
+  "review_by": "2027-06-30",
+  "note": "Neither source manual has a chapter on theft, so this combines their general steps. Not legal advice.",
+  "steps": [
+    {
+      "text": "Collect the CCTV from the shop and its neighbours. Take the recorder's hard disk, not only a clip.",
+      "why": "Recorders overwrite old footage, and a clip alone is easier to challenge.",
+      "urgency": "now",
+      "source": {
+        "title": "BPR&D compendium of SOPs, PDF page 102. It cites the old Evidence Act: use BSA section 63 today",
+        "link": "https://bprd.mha.gov.in/uploads/pdf/Compendium%20on%20SOPs%20Study%20Report_21122021.pdf",
+        "date": "2021-12-21"
+      }
+    },
+    {
+      "text": "Compare the recorder's date and time with the actual date and time, and write down the difference.",
+      "why": "A time from a clock nobody checked cannot be stated as fact.",
+      "urgency": "now",
+      "source": {
+        "title": "Telangana Police SOP manual, PDF page 42 (written for seized devices)",
+        "link": "https://bprd.mha.gov.in/uploads/pdf/Standard_Operating_Procedures.pdf",
+        "date": "2024-06-30"
+      }
+    },
+    {
+      "text": "Take the hash value of every electronic record when it is seized, and write it in the seizure memo.",
+      "why": "It shows later that nothing was changed.",
+      "urgency": "now",
+      "source": {
+        "title": "Telangana Police SOP manual, PDF page 99",
+        "link": "https://bprd.mha.gov.in/uploads/pdf/Standard_Operating_Procedures.pdf",
+        "date": "2024-06-30"
+      }
+    },
+    {
+      "text": "Enter the IMEI number of each stolen phone in the national CEIR register.",
+      "why": "A blocked phone stops working on Indian networks.",
+      "urgency": "today",
+      "source": {
+        "title": "CEIR, Department of Telecommunications (undated page, opened 30 December 2026)",
+        "link": "https://www.ceir.gov.in/Home/index.jsp",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "text": "Send a notice under BNSS section 94 for any phone or device that is needed.",
+      "why": "It puts the request for the device on record.",
+      "urgency": "today",
+      "source": {
+        "title": "Telangana Police SOP manual, PDF page 99",
+        "link": "https://bprd.mha.gov.in/uploads/pdf/Standard_Operating_Procedures.pdf",
+        "date": "2024-06-30"
+      }
+    },
+    {
+      "text": "Record every search on audio and video, as BNSS section 105 requires.",
+      "why": "A search without a recording can be challenged in court.",
+      "urgency": "today",
+      "source": {
+        "title": "Telangana Police SOP manual, PDF page 97",
+        "link": "https://bprd.mha.gov.in/uploads/pdf/Standard_Operating_Procedures.pdf",
+        "date": "2024-06-30"
+      }
+    },
+    {
+      "text": "Attach the certificate under BSA section 63 to electronic evidence.",
+      "why": "The court needs it with the recording.",
+      "urgency": "this week",
+      "source": {
+        "title": "Telangana Police SOP manual, PDF page 99",
+        "link": "https://bprd.mha.gov.in/uploads/pdf/Standard_Operating_Procedures.pdf",
+        "date": "2024-06-30"
+      }
+    }
+  ]
+}

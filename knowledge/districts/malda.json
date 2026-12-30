@@ -1,0 +1,37 @@
+{
+  "name": "Malda",
+  "state": "West Bengal",
+  "review_by": "2027-06-30",
+  "steps": [
+    {
+      "text": "Contact the BSF unit that covers the nearest stretch of border and share the IMEI list.",
+      "why": "Police and the BSF have stopped a consignment of phones here together.",
+      "urgency": "now",
+      "source": {
+        "title": "Millennium Post",
+        "link": "https://www.millenniumpost.in/bengal/mobile-smuggling-bid-foiled-four-held-666163",
+        "date": "2026-06-29"
+      }
+    },
+    {
+      "text": "Check reported storage places in villages near the border for the listed IMEI numbers.",
+      "why": "A stock of phones was found in a village house before it could be moved.",
+      "urgency": "today",
+      "source": {
+        "title": "Millennium Post",
+        "link": "https://www.millenniumpost.in/bengal/mobile-smuggling-bid-foiled-four-held-666163",
+        "date": "2026-06-29"
+      }
+    },
+    {
+      "text": "Ask courier offices for records of phone parcels arriving from Delhi.",
+      "why": "Phones stolen in Delhi have reached West Bengal by courier.",
+      "urgency": "today",
+      "source": {
+        "title": "The Hans India",
+        "link": "https://www.thehansindia.com/news/national/phones-snatched-in-delhi-smuggled-to-bangladesh-via-west-bengal-6-arrested-988118",
+        "date": "2025-07-15"
+      }
+    }
+  ]
+}

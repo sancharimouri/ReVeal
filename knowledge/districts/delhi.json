@@ -1,0 +1,37 @@
+{
+  "name": "Delhi",
+  "state": "Delhi",
+  "review_by": "2027-06-30",
+  "steps": [
+    {
+      "text": "Check phone repair and resale shops, including the Gaffar Market area, for the listed IMEI numbers.",
+      "why": "Phones with altered IMEI numbers were supplied to markets there.",
+      "urgency": "today",
+      "source": {
+        "title": "The Patriot (PTI)",
+        "link": "https://thepatriot.in/crime/fake-mobile-phones-racket-busted-in-delhi-two-arrested-83747",
+        "date": "2026-04-09"
+      }
+    },
+    {
+      "text": "Ask courier offices for records of phone parcels booked to West Bengal since the theft.",
+      "why": "Phones stolen in Delhi have been sent there by courier.",
+      "urgency": "today",
+      "source": {
+        "title": "The Hans India",
+        "link": "https://www.thehansindia.com/news/national/phones-snatched-in-delhi-smuggled-to-bangladesh-via-west-bengal-6-arrested-988118",
+        "date": "2025-07-15"
+      }
+    },
+    {
+      "text": "Alert staff at ISBT Anand Vihar, where buses leave towards Nepal.",
+      "why": "Police stopped a passenger there who was carrying stolen phones to a Nepal bus.",
+      "urgency": "now",
+      "source": {
+        "title": "The Tribune",
+        "link": "https://www.tribuneindia.com/news/delhi/international-cell-phone-smuggling-racket-busted",
+        "date": "2025-03-17"
+      }
+    }
+  ]
+}
