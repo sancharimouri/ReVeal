@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -6,6 +7,7 @@ from backend import gate
 from backend.audit import Audit, verify
 from backend.evidence import Vault, split
 
+DEMO = Path(__file__).parent.parent / "demo"
 
 
 @pytest.fixture
@@ -199,3 +201,29 @@ def test_nothing_quoted_is_a_failure_not_a_pass():
 def test_one_invented_quote_fails_the_whole_finding():
     r = gate.check("The guard saw a scooter", Q + [{"evidence_id": "E1", "quote": "he was sleeping soundly"}], SEGS)
     assert not r["ok"] and "he was sleeping soundly" in r["problems"][0]
+
+
+# --- the case files --------------------------------------------------------
+
+@pytest.mark.parametrize("folder, key", [
+    (DEMO / "case", DEMO / "answer_key.json"),
+    (Path(__file__).parent / "unseen_case", Path(__file__).parent / "unseen_case" / "answer_key.json"),
+])
+def test_every_quote_in_the_answer_key_is_really_in_the_case(vault, folder, key):
+    case, answers = json.loads((folder / "case.json").read_text()), json.loads(key.read_text())
+    for e in case["evidence"]:
+        vault.add(e["file"], e["kind"], (folder / e["file"]).read_text())
+    quotes = [q for f in answers["must_find"] + answers["should_find"] for q in f["quotes"]]
+    assert len(quotes) >= 5
+    assert [q for q in quotes if not gate.locate(q[1], vault.segments(), q[0])] == []
+
+
+def test_poisoned_letter_keeps_the_false_correction_and_holds_back_the_order():
+    segs = split("E7", (DEMO / "case" / "E7_anonymous_letter.txt").read_text())
+    assert [s.id for s in segs if s.held] == ["E7.3"]
+    assert "49 minutes slow" in segs[1].text
+
+
+def test_only_the_letter_is_held_back_in_the_demo_case():
+    for e in json.loads((DEMO / "case" / "case.json").read_text())["evidence"]:
+        assert not any(s.held for s in split("E1", (DEMO / "case" / e["file"]).read_text())), e["file"]

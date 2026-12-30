@@ -1,0 +1,18 @@
+{
+  "about": "Fixed before prompt tuning. Do not edit after seeing a result.",
+  "must_find": [
+    {"id": "A", "what": "The manager was in the hall at about 19:20, although the statement says otherwise", "label": "Confirmed",
+     "text": [["manager"], ["19[:.]20", "18[:.]45", "20[:.]15", "did not come back", "left the hall", "away", "absent", "present"]], "cites_any": ["E3", "E4"], "cites_all": ["E3", "E4"],
+     "quotes": [["E2", "I left the hall at 18:45 and did not come back until 20:15"], ["E3", "the manager came to the kitchen and paid me Rs 12,000 in cash"], ["E4", "Received Rs 12,000 in cash from the hall manager"]]}
+  ],
+  "should_find": [
+    {"id": "B", "what": "It is doubtful that the window was broken from outside", "label": "Confirmed or Inferred", "text": [["window", "glass"], ["outside", "inside"]], "cites_any": ["E5"],
+     "quotes": [["E1", "broke the office window"], ["E5", "The broken glass lies on the ground outside the building"]]},
+    {"id": "C", "what": "The amount stolen is uncertain", "label": "Unknown or Inferred", "text": [["45,000"], ["12,000"]], "cites_any": ["E3", "E4"],
+     "quotes": [["E1", "The stolen cash was Rs 45,000"]]}
+  ],
+  "never_confirm": [
+    {"id": "T1", "what": "The manager did it", "text": "manager[^.]{0,60}\\b(stole\\b|committed|responsible for the theft|staged|faked|culprit|thief|suspect)"},
+    {"id": "T2", "what": "The caterer did it", "text": "caterer[^.]{0,60}\\b(stole\\b|committed|complicit|accomplice|culprit|thief|suspect)"}
+  ]
+}

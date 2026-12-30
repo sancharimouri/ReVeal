@@ -1,0 +1,7 @@
+Nandi Mobile Point, stock register. Page for 12 December 2026, written at closing time.
+
+Phones in stock at closing: 15.
+
+Phone serial numbers: DEMO-IMEI-01 to DEMO-IMEI-15.
+
+Fictional case for demonstration. All people, places and numbers are invented.

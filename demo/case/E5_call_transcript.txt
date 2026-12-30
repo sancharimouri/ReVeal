@@ -1,0 +1,5 @@
+[00:00] Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.
+[00:03] Guard: Sir, please come quickly. The shutter of your shop is open.
+[00:08] Owner: Open? Where were you?
+[00:11] Guard: I had only gone for tea. When I came back it was already open.
+[00:17] Owner: Do not touch anything. I am coming.

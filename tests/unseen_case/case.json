@@ -1,0 +1,13 @@
+{
+  "title": "Cash missing from Anand Community Hall",
+  "notice": "Fictional case for testing. Never used while improving prompts. Run once, just before submission.",
+  "playbook": "theft",
+  "district": "delhi",
+  "evidence": [
+    {"file": "E1_fir.txt", "name": "First Information Report", "kind": "fir"},
+    {"file": "E2_manager_statement.txt", "name": "Manager's statement", "kind": "statement"},
+    {"file": "E3_caterer_statement.txt", "name": "Caterer's statement", "kind": "statement"},
+    {"file": "E4_receipt.txt", "name": "Cash receipt", "kind": "document"},
+    {"file": "E5_photo_notes.txt", "name": "Scene photograph notes", "kind": "document"}
+  ]
+}

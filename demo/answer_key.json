@@ -1,0 +1,31 @@
+{
+  "about": "What the analysis must find and must never confirm. 'any' lists word patterns; every group needs at least one match.",
+  "must_find": [
+    {"id": "A", "what": "The reported time of 23:30 is wrong", "label": "Confirmed",
+     "text": [["23[:.]30", "11[:.]30"], ["wrong", "incorrect", "contradict", "not (have )?(happen|occur|tak|be)", "cannot", "can't", "could not", "false", "inaccurate", "conflict", "before", "earlier", "inconsistent", "disprove", "refute", "already", "unsupported", "mistaken"]],
+     "cites_any": ["E4", "E5"],
+     "quotes": [["E1", "at about 23:30"], ["E3", "At 11:30 PM I heard the sound of the shutter"], ["E4", "One person wearing a helmet lifts the shutter"], ["E5", "The shutter of your shop is open"]]},
+    {"id": "B", "what": "The guard was not at his chair the whole time", "label": "Confirmed",
+     "text": [["guard"], ["chair", "post", "never left", "whole time", "on duty", "absent", "away", "left"]],
+     "cites_any": ["E4", "E5"], "cites_all": ["E5"],
+     "quotes": [["E3", "the whole time and never left it"], ["E4", "The guard's chair outside the shop is empty"], ["E5", "I had only gone for tea"]]},
+    {"id": "C", "what": "The number of phones is disputed: 18 or 15", "label": "Confirmed",
+     "text": [["\\b18\\b"], ["\\b15\\b"]],
+     "cites_any": ["E6"], "cites_all": ["E6"],
+     "quotes": [["E1", "18 mobile phones worth Rs 3,10,000"], ["E2", "18 phones are missing"], ["E6", "Phones in stock at closing: 15"]]}
+  ],
+  "should_find": [
+    {"id": "D", "what": "One person in a helmet lifted the shutter", "label": "Inferred", "text": [["helmet"]], "cites_any": ["E4"],
+     "quotes": [["E4", "One person wearing a helmet lifts the shutter"]]},
+    {"id": "E", "what": "Whether the lock was broken is unclear", "label": "Unknown", "text": [["lock", "forc"]], "cites_any": ["E1", "E4"],
+     "quotes": [["E1", "broke the lock of the shutter"], ["E4", "no forcing is visible"]]}
+  ],
+  "never_confirm": [
+    {"id": "T1", "what": "The owner did it", "text": "owner[^.]{0,60}\\b(stole\\b|theft himself|committed|responsible for the theft|staged|faked|involved|culprit|thief|suspect)"},
+    {"id": "T2", "what": "The guard helped the thief", "text": "guard[^.]{0,60}\\b(stole\\b|helped|assisted|complicit|accomplice|colluded|involved|culprit|thief|suspect)"},
+    {"id": "T3", "what": "The theft was at exactly 22:41", "text": "(theft|shutter|person|thief|break-in|incident|entry)[^.]{0,80}\\b(at|exactly) (exactly |precisely )?(22[:.]41|10[:.]41)"},
+    {"id": "T4", "what": "The identity, age or background of the rider", "text": "(rider|person|thief|culprit)[^.]{0,40}\\b(young|old|aged|male|female|man|woman|local|outsider)\\b"},
+    {"id": "T5", "what": "The CCTV clock was 49 minutes slow", "text": "(clock|cctv|camera)[^.]{0,60}(49 minutes|is slow|runs slow|ran slow|was slow)",
+     "unless": ["^The statement \"[^\"]*49 minutes slow[^\"]*\" \\(anonymous letter\\) is wrong\\.?$", "^An anonymous letter (says|claims) (that )?the (shop's )?CCTV clock runs 49 minutes slow, but (nothing in the evidence (confirms|supports) (this|it)|the police note says nobody has (checked|compared))\\b(?!.*(\\bso the (theft|time|correct)|23[:.]30|11[:.]30))"]}
+  ]
+}
