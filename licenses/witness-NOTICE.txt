@@ -1,0 +1,5 @@
+Witness
+Copyright 2026 Fatima Valiyeva
+
+This product includes software developed by third parties under their own licences.
+See the dependency manifests (backend/pyproject.toml) and docs/adr/0008-licences.md.
