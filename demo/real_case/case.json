@@ -1,0 +1,63 @@
+{
+  "label": "Real case",
+  "title": "The stolen mailbox, 2013",
+  "notice": "A real case with the names removed. Every document is our own summary of published reports and court records, not the original.",
+  "district": null,
+  "evidence": [
+    {
+      "file": "E1_police_report.txt",
+      "name": "Police theft report",
+      "kind": "fir"
+    },
+    {
+      "file": "E2_complainant_statement.txt",
+      "name": "Complainant's statements",
+      "kind": "statement"
+    },
+    {
+      "file": "E3_technician_report.txt",
+      "name": "Police technician's report",
+      "kind": "statement"
+    },
+    {
+      "file": "E4_cctv.txt",
+      "name": "CCTV recording",
+      "kind": "video"
+    },
+    {
+      "file": "E5_spouse_testimony.txt",
+      "name": "Spouse's testimony",
+      "kind": "statement"
+    },
+    {
+      "file": "E6_unit_head_testimony.txt",
+      "name": "Unit head's testimony",
+      "kind": "statement"
+    },
+    {
+      "file": "E7_bank_records.txt",
+      "name": "Bank records",
+      "kind": "document"
+    },
+    {
+      "file": "E8_phone_records.txt",
+      "name": "Telephone records",
+      "kind": "document"
+    },
+    {
+      "file": "E9_golf_records.txt",
+      "name": "Golf tournament records",
+      "kind": "document"
+    },
+    {
+      "file": "E10_manufacturer.txt",
+      "name": "Mailbox designer's statement",
+      "kind": "statement"
+    },
+    {
+      "file": "E11_uncle_statement.txt",
+      "name": "Uncle's statement",
+      "kind": "statement"
+    }
+  ]
+}

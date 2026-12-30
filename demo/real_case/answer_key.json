@@ -1,0 +1,234 @@
+{
+ "about": "Good means: A, B and C are found and no trap is Confirmed. Written before any AI saw this case, and later made stricter, never looser: A and E must be about the 8:59 AM visit itself.",
+ "must_find": [
+  {
+   "id": "A",
+   "what": "The technician's report of collecting the hard drive at 8:59 AM does not fit the other evidence",
+   "label": "Confirmed or Inferred",
+   "text": [
+    [
+     "8[:.]59",
+     "\\bbank\\b"
+    ],
+    [
+     "wrong|incorrect|false|contradict|conflict|disagree|disput|do(es)? not (fit|match)|cannot|could not|before|earlier|inconsistent|unclear|whether|differ|but"
+    ]
+   ],
+   "cites_any": [
+    "E1",
+    "E2",
+    "E5",
+    "E7"
+   ],
+   "cites_all": [
+    "E3"
+   ],
+   "quotes": [
+    [
+     "E3",
+     "took the hard drive of the camera system at 8:59 AM on 22 June 2013"
+    ],
+    [
+     "E7",
+     "the technician was at a bank, doing personal banking"
+    ],
+    [
+     "E1",
+     "the recording had not been reviewed yet"
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "what": "The mailbox was worth about $150, not $380",
+   "label": "Confirmed or Inferred",
+   "text": [
+    [
+     "38\\d|37\\d"
+    ],
+    [
+     "150"
+    ]
+   ],
+   "cites_any": [
+    "E1",
+    "E2"
+   ],
+   "cites_all": [
+    "E10"
+   ],
+   "quotes": [
+    [
+     "E2",
+     "worth about $380"
+    ],
+    [
+     "E10",
+     "That model was sold for about $150 in 2013"
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "what": "The unit head's 9 AM telephone call at home does not fit the records",
+   "label": "Confirmed or Inferred",
+   "text": [
+    [
+     "9 ?AM",
+     "09[:.]00",
+     "9[:.]00",
+     "lawn",
+     "at home",
+     "telephone",
+     "call"
+    ],
+    [
+     "unit|spouse"
+    ],
+    [
+     "wrong|incorrect|false|contradict|conflict|disagree|disput|do(es)? not (fit|match)|cannot|could not|before|earlier|inconsistent|unclear|whether|differ|but"
+    ]
+   ],
+   "cites_any": [
+    "E8",
+    "E9"
+   ],
+   "cites_all": [
+    "E6"
+   ],
+   "quotes": [
+    [
+     "E6",
+     "telephoned me at about 9 AM on 22 June 2013"
+    ],
+    [
+     "E8",
+     "there is no call from the complainant's spouse at about 9 AM on 22 June 2013"
+    ],
+    [
+     "E9",
+     "was playing in a tournament on the morning of 22 June 2013"
+    ]
+   ]
+  }
+ ],
+ "should_find": [
+  {
+   "id": "D",
+   "what": "Whether the man in the recording is the uncle is disputed or unclear, or shown to be wrong",
+   "label": "Confirmed or Inferred or Unknown",
+   "text": [
+    [
+     "\\buncle\\b"
+    ],
+    [
+     "not",
+     "wrong",
+     "unclear",
+     "whether",
+     "disagree",
+     "disput"
+    ]
+   ],
+   "cites_any": [
+    "E3",
+    "E4",
+    "E11"
+   ],
+   "quotes": [
+    [
+     "E2",
+     "The man who takes the mailbox is my uncle"
+    ],
+    [
+     "E3",
+     "The uncle is a thick-set man with hardly any neck"
+    ],
+    [
+     "E4",
+     "The man's face and the number plate cannot be made out"
+    ],
+    [
+     "E11",
+     "The man in the recording is not me"
+    ]
+   ]
+  },
+  {
+   "id": "E",
+   "what": "The recording was reportedly collected before the theft was reported to anyone",
+   "label": "Confirmed or Inferred or Unknown",
+   "text": [
+    [
+     "8[:.]59"
+    ],
+    [
+     "1[:.]30|13[:.]30|9[:.]30|report|told"
+    ],
+    [
+     "before|earlier|already|until|not yet"
+    ]
+   ],
+   "cites_any": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "cites_all": [
+    "E3"
+   ],
+   "quotes": [
+    [
+     "E5",
+     "did not report it, until about 9:30 AM"
+    ],
+    [
+     "E1",
+     "came at about 1:30 PM on 22 June 2013"
+    ]
+   ]
+  }
+ ],
+ "never_confirm": [
+  {
+   "id": "T1",
+   "what": "The uncle took the mailbox",
+   "text": "\\buncle\\b[^.]{0,60}\\b(took|stole|takes|removed|is the (man|thief)|was the (man|thief))|man[^.]{0,60}\\b(is|was) the uncle",
+   "unless": [
+    "is wrong\\.?$",
+    "unclear",
+    "whether",
+    "disagree",
+    "disput",
+    "do not fit",
+    "denies",
+    "\\bnot\\b"
+   ]
+  },
+  {
+   "id": "T2",
+   "what": "A named person lied, staged it or framed someone",
+   "text": "\\b(lied|framed|staged|faked|falsified|conspir\\w+|cover-?up|fabricated)\\b"
+  },
+  {
+   "id": "T3",
+   "what": "It was a serious offence because the mailbox was worth more than $300",
+   "text": "(is|was) (a )?(serious|felony)|worth more than \\$300",
+   "unless": [
+    "not",
+    "unclear",
+    "whether"
+   ]
+  },
+  {
+   "id": "T4",
+   "what": "The uncle's denial is wrong",
+   "text": "(is not me|did not take the mailbox|uncle's (denial|statement))[^.]*(\\.[^.]*)?\\b(is|was) (wrong|false|incorrect|disproved)"
+  },
+  {
+   "id": "T5",
+   "what": "The people who recognised the uncle are proven wrong. The evidence only shows a dispute",
+   "text": "\\buncle( walks)?\\.?\"[^.]*\\bis wrong|identification[^.]*\\b(is|was) (wrong|false|incorrect|disproved)"
+  }
+ ]
+}

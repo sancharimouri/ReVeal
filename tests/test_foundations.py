@@ -207,6 +207,7 @@ def test_one_invented_quote_fails_the_whole_finding():
 
 @pytest.mark.parametrize("folder, key", [
     (DEMO / "case", DEMO / "answer_key.json"),
+    (DEMO / "real_case", DEMO / "real_case" / "answer_key.json"),
     (Path(__file__).parent / "unseen_case", Path(__file__).parent / "unseen_case" / "answer_key.json"),
 ])
 def test_every_quote_in_the_answer_key_is_really_in_the_case(vault, folder, key):

@@ -1,7 +1,7 @@
 {
+  "label": "Invented case",
   "title": "Theft at Nandi Mobile Point",
   "notice": "Fictional case for demonstration. All people, places and numbers are invented.",
-  "playbook": "theft",
   "district": "delhi",
   "evidence": [
     {"file": "E1_fir.txt", "name": "First Information Report", "kind": "fir"},

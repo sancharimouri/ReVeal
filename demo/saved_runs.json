@@ -1,0 +1,4552 @@
+[
+ {
+  "evidence": [
+   "b245d0d38bf4c1a4f9d22562180dad1f4e027c78f8cf4b7ca40d1175c0bd3bfa",
+   "74867dae50885578af2d9d862c474edd8971f39f488effee1e61bb088eea00bd",
+   "08c19a593c6286e91192d2f98fdf936df2fb317114394fd4238e7e6da7cabfc2",
+   "8211f572d52f6b31bf636b14b46e77b3f1f4db9621283d2ddefbdf8743ce10b5",
+   "590238eff4ed5d72d04a84b9bd5e185c906dab9910d3f560c5907f1016cab355",
+   "fc240b918255117a2411a63b727b31c377686e3ff05bf3a114fa80f5a6b86064"
+  ],
+  "result": {
+   "made": "2026-12-30T22:27:37+0530",
+   "claims": [
+    {
+     "id": "C1",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "reason": "The CCTV shows the shutter being lifted without forcing at 22:41, contradicting the claim that the lock was broken.",
+       "relation": "contradicts",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Guard: Sir, please come quickly. The shutter of your shop is open.",
+       "reason": "The guard reports the open shutter at 22:50, before the claimed 23:30 incident time.",
+       "relation": "contradicts",
+       "segment_id": "E5.2",
+       "where": "0:03",
+       "start": 3.0,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody.",
+       "reason": "The guard reports hearing the shutter sound at 23:30 but seeing nobody, which does not match persons breaking in and entering.",
+       "relation": "contradicts",
+       "segment_id": "E3.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 70
+      },
+      {
+       "assumes": [
+        "the call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The guard reported the shutter already open at 22:50, which is before the FIR's claimed time of about 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      }
+     ],
+     "status": "contradicted",
+     "quote": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter",
+     "segment_id": "E1.2",
+     "speaker": "FIR",
+     "text": "On 12 December 2026 at about 23:30 unknown persons broke the lock of the shutter of the shop.",
+     "evidence_id": "E1",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 94
+    },
+    {
+     "id": "C2",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter. Together they are worth about Rs 3,10,000.",
+       "reason": "The owner separately states the same number and value of missing phones.",
+       "relation": "supports",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 90
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "reason": "The stock register records only 15 phones in stock at closing, contradicting the claim that 18 were stolen.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      }
+     ],
+     "status": "disputed",
+     "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+     "segment_id": "E1.3",
+     "speaker": "FIR",
+     "text": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+     "evidence_id": "E1",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 72
+    },
+    {
+     "id": "C3",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Page for 12 December 2026, written at closing time.",
+       "reason": "The stock register page for 12 December 2026 was written at closing time, consistent with the owner closing and locking up that evening.",
+       "relation": "supports",
+       "segment_id": "E6.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 36,
+       "end": 87
+      }
+     ],
+     "status": "supported",
+     "quote": "On 12 December 2026 I locked the shutter at 21:00 and went home.",
+     "segment_id": "E2.2",
+     "speaker": "owner",
+     "text": "On 12 December 2026 the owner locked the shutter at 21:00 and went home.",
+     "evidence_id": "E2",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 64
+    },
+    {
+     "id": "C4",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "reason": "The CCTV shows the shutter being lifted without force, which is consistent with the person having a key rather than breaking the lock.",
+       "relation": "supports",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      }
+     ],
+     "status": "supported",
+     "quote": "Only I have a key to the shutter lock. Nobody else has a copy.",
+     "segment_id": "E2.3",
+     "speaker": "owner",
+     "text": "Only the owner has a key to the shutter lock and nobody else has a copy.",
+     "evidence_id": "E2",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 62
+    },
+    {
+     "id": "C5",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The existence of a call log with a timestamp is consistent with the owner's phone automatically recording calls.",
+       "relation": "supports",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      }
+     ],
+     "status": "supported",
+     "quote": "My phone records calls automatically.",
+     "segment_id": "E2.4",
+     "speaker": "owner",
+     "text": "The owner's phone records calls automatically.",
+     "evidence_id": "E2",
+     "where": "para 4",
+     "start": null,
+     "begin": 65,
+     "end": 102
+    },
+    {
+     "id": "C6",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR states the same number of phones stolen from the display counter.",
+       "relation": "supports",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "reason": "The stock register records only 15 phones in stock at closing, contradicting the claim that 18 are missing.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      }
+     ],
+     "status": "disputed",
+     "quote": "18 phones are missing from the display counter.",
+     "segment_id": "E2.5",
+     "speaker": "owner",
+     "text": "18 phones are missing from the display counter.",
+     "evidence_id": "E2",
+     "where": "para 5",
+     "start": null,
+     "begin": 0,
+     "end": 47
+    },
+    {
+     "id": "C7",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR gives the same count and value for the missing phones.",
+       "relation": "supports",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "reason": "The stock register records 15 phones in stock at closing, not 18.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      }
+     ],
+     "status": "disputed",
+     "quote": "Together they are worth about Rs 3,10,000.",
+     "segment_id": "E2.5",
+     "speaker": "owner",
+     "text": "The 18 missing phones are together worth about Rs 3,10,000.",
+     "evidence_id": "E2",
+     "where": "para 5",
+     "start": null,
+     "begin": 48,
+     "end": 90
+    },
+    {
+     "id": "C8",
+     "links": [
+      {
+       "assumes": [
+        "the call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The guard made a call to the owner at 22:50, within the claimed shift, so the guard was on duty at that time.",
+       "relation": "supports",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      }
+     ],
+     "status": "supported",
+     "quote": "On 12 December 2026 I was on duty from 10 PM to 6 AM.",
+     "segment_id": "E3.2",
+     "speaker": "night guard",
+     "text": "On 12 December 2026 the night guard was on duty from 10 PM to 6 AM.",
+     "evidence_id": "E3",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 53
+    },
+    {
+     "id": "C9",
+     "links": [
+      {
+       "assumes": [
+        "the camera clock is correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty.",
+       "reason": "The CCTV shows the guard's chair empty at 22:41, contradicting the claim that the guard never left the chair.",
+       "relation": "contradicts",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "reason": "The guard admits leaving for tea, contradicting the claim that they never left the chair.",
+       "relation": "contradicts",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "status": "contradicted",
+     "quote": "I sat on my chair outside Nandi Mobile Point the whole time and never left it.",
+     "segment_id": "E3.3",
+     "speaker": "night guard",
+     "text": "The night guard sat on their chair outside the shop the whole time and never left it.",
+     "evidence_id": "E3",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 78
+    },
+    {
+     "id": "C10",
+     "links": [
+      {
+       "assumes": [
+        "the camera clock is correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter.",
+       "reason": "The CCTV shows the shutter being lifted at 22:41, not at 23:30 as the claim states.",
+       "relation": "contradicts",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 0,
+       "end": 86
+      },
+      {
+       "assumes": [
+        "the call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The guard reported the open shutter to the owner at 22:50, before the claimed 23:30 time.",
+       "relation": "contradicts",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      }
+     ],
+     "status": "contradicted",
+     "quote": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody.",
+     "segment_id": "E3.4",
+     "speaker": "night guard",
+     "text": "At 11:30 PM the night guard heard the sound of the shutter, looked and saw nobody.",
+     "evidence_id": "E3",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 70
+    },
+    {
+     "id": "C11",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR says 18 phones were stolen, contradicting the register's count of 15 in stock.",
+       "relation": "contradicts",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "reason": "The owner says 18 phones are missing, contradicting the register's count of 15 in stock.",
+       "relation": "contradicts",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      }
+     ],
+     "status": "disputed",
+     "quote": "Phones in stock at closing: 15.",
+     "segment_id": "E6.2",
+     "speaker": "stock register",
+     "text": "Phones in stock at closing on 12 December 2026 were 15.",
+     "evidence_id": "E6",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 31
+    },
+    {
+     "id": "C12",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "Statement of the owner of Nandi Mobile Point, recorded on 13 December 2026.",
+       "reason": "The owner's statement was recorded on 13 December 2026, the same day the FIR was registered, consistent with the FIR date.",
+       "relation": "supports",
+       "segment_id": "E2.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 75
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "Statement of the night guard of Station Road, recorded on 13 December 2026.",
+       "reason": "The guard's statement was recorded on 13 December 2026, the same day the FIR was registered, consistent with the FIR date.",
+       "relation": "supports",
+       "segment_id": "E3.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 75
+      }
+     ],
+     "status": "supported",
+     "quote": "Registered on 13 December 2026 at 09:15.",
+     "segment_id": "E1.1",
+     "speaker": "FIR",
+     "text": "The FIR was registered on 13 December 2026 at 09:15.",
+     "evidence_id": "E1",
+     "where": "para 1",
+     "start": null,
+     "begin": 65,
+     "end": 105
+    },
+    {
+     "id": "C13",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "Registered on 13 December 2026 at 09:15.",
+       "reason": "The FIR was registered on 13 December 2026, the same date the owner's statement was recorded, consistent with the statement being taken that day.",
+       "relation": "supports",
+       "segment_id": "E1.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 65,
+       "end": 105
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "Statement of the night guard of Station Road, recorded on 13 December 2026.",
+       "reason": "The guard's statement was recorded on the same date, consistent with the owner's statement also being recorded that day.",
+       "relation": "supports",
+       "segment_id": "E3.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 75
+      }
+     ],
+     "status": "supported",
+     "quote": "Statement of the owner of Nandi Mobile Point, recorded on 13 December 2026.",
+     "segment_id": "E2.1",
+     "speaker": "owner",
+     "text": "The owner's statement was recorded on 13 December 2026.",
+     "evidence_id": "E2",
+     "where": "para 1",
+     "start": null,
+     "begin": 0,
+     "end": 75
+    },
+    {
+     "id": "C14",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "Registered on 13 December 2026 at 09:15.",
+       "reason": "The FIR was registered on 13 December 2026, the same date the guard's statement was recorded, consistent with the statement being taken that day.",
+       "relation": "supports",
+       "segment_id": "E1.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 65,
+       "end": 105
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "Statement of the owner of Nandi Mobile Point, recorded on 13 December 2026.",
+       "reason": "The owner's statement was recorded on the same date, consistent with the guard's statement also being recorded that day.",
+       "relation": "supports",
+       "segment_id": "E2.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 75
+      }
+     ],
+     "status": "supported",
+     "quote": "Statement of the night guard of Station Road, recorded on 13 December 2026.",
+     "segment_id": "E3.1",
+     "speaker": "night guard",
+     "text": "The night guard's statement was recorded on 13 December 2026.",
+     "evidence_id": "E3",
+     "where": "para 1",
+     "start": null,
+     "begin": 0,
+     "end": 75
+    },
+    {
+     "id": "C15",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "On 12 December 2026 I locked the shutter at 21:00 and went home.",
+       "reason": "The owner locked the shop at 21:00 on 12 December 2026, which is consistent with a closing-time stock register entry written that day.",
+       "relation": "supports",
+       "segment_id": "E2.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 64
+      }
+     ],
+     "status": "supported",
+     "quote": "Page for 12 December 2026, written at closing time.",
+     "segment_id": "E6.1",
+     "speaker": "stock register",
+     "text": "The stock register page for 12 December 2026 was written at closing time.",
+     "evidence_id": "E6",
+     "where": "para 1",
+     "start": null,
+     "begin": 36,
+     "end": 87
+    },
+    {
+     "id": "C16",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "reason": "The owner says 18 phones are missing, while the stock register lists only 15 phones, giving different numbers for the phones in the shop.",
+       "relation": "contradicts",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR says 18 phones were stolen, while the stock register lists only 15 phones, giving different numbers for the phones in the shop.",
+       "relation": "contradicts",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      }
+     ],
+     "status": "disputed",
+     "quote": "Phone serial numbers: DEMO-IMEI-01 to DEMO-IMEI-15.",
+     "segment_id": "E6.3",
+     "speaker": "stock register",
+     "text": "The stock register lists phone serial numbers DEMO-IMEI-01 to DEMO-IMEI-15.",
+     "evidence_id": "E6",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 51
+    }
+   ],
+   "timeline": {
+    "passages": [
+     {
+      "time": "21:00",
+      "segment_id": "E2.2",
+      "text": "On 12 December 2026 I locked the shutter at 21:00 and went home."
+     },
+     {
+      "time": "22:00",
+      "segment_id": "E3.2",
+      "text": "On 12 December 2026 I was on duty from 10 PM to 6 AM."
+     },
+     {
+      "time": "22:41",
+      "segment_id": "E4.1",
+      "text": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty."
+     },
+     {
+      "time": "22:41",
+      "segment_id": "E4.2",
+      "text": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible."
+     },
+     {
+      "time": "22:41",
+      "segment_id": "E4.3",
+      "text": "The clock on the screen shows 22:41:50. The same person leaves on a scooter with a full bag. The number plate cannot be read."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.1",
+      "text": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.2",
+      "text": "Guard: Sir, please come quickly. The shutter of your shop is open."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.3",
+      "text": "Owner: Open? Where were you?"
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.4",
+      "text": "Guard: I had only gone for tea. When I came back it was already open."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.5",
+      "text": "Owner: Do not touch anything. I am coming."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E1.2",
+      "text": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E3.4",
+      "text": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody."
+     },
+     {
+      "time": "06:00",
+      "segment_id": "E3.2",
+      "text": "On 12 December 2026 I was on duty from 10 PM to 6 AM."
+     },
+     {
+      "time": "09:15",
+      "segment_id": "E1.1",
+      "text": "First Information Report No. 000/2026, Purbapara Police Station. Registered on 13 December 2026 at 09:15."
+     }
+    ],
+    "conflicts": []
+   },
+   "rivals": [
+    {
+     "explanation": "The stock register was mistaken about the number of phones in stock. A person who had access to a key opened the shutter while the guard was away and took some or all of the phones that were actually present. The guard returned and called the owner.",
+     "ratings": {
+      "E1": "against",
+      "E2": "for",
+      "E3": "against",
+      "E4": "for",
+      "E5": "for",
+      "E6": "neutral"
+     },
+     "would_settle": "Verify the actual stock by checking IMEI records against the phones reported stolen and the register."
+    },
+    {
+     "explanation": "A person passing by who noticed the shop was unattended forced or lifted the shutter without a key while the guard was away. The guard returned, found the shutter open, and called the owner. The owner's belief that only they had a key may have been mistaken, or the shutter was opened without a key.",
+     "ratings": {
+      "E1": "against",
+      "E2": "against",
+      "E3": "against",
+      "E4": "for",
+      "E5": "for",
+      "E6": "against"
+     },
+     "would_settle": "Examine the shutter lock and mechanism for signs of forced entry versus key entry."
+    }
+   ],
+   "ranking": {
+    "tied": false,
+    "depends_on": [],
+    "doesnt_help": [
+     "E4",
+     "E5"
+    ],
+    "set_aside": [
+     "E1",
+     "E3"
+    ]
+   },
+   "findings": [
+    {
+     "text": "The statement \"On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop\" (FIR) is wrong.",
+     "kind": "contradiction",
+     "assumes": [
+      "the call log time is correct"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129,
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.2",
+       "where": "0:03",
+       "start": 3.0,
+       "begin": 0,
+       "end": 66,
+       "quote": "Guard: Sir, please come quickly. The shutter of your shop is open."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77,
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E1",
+       "quote": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop.",
+       "segment_id": "E1.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 153
+      }
+     ],
+     "id": "F1",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 5,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The 22:41 CCTV time is from an unchecked clock, but the 22:50 call log time is independent and still shows the shutter already open before 23:30.",
+       "corrected_later": "No correction or withdrawal of the FIR timing appears anywhere in the evidence.",
+       "different_occasions": "The FIR and the CCTV/call could describe the same night, but the evidence gives no second incident to explain the gap.",
+       "fact_or_hearsay": "The FIR time is expressly stated to be as told by the night guard, so it is hearsay, while the call log is a record.",
+       "same_thing": "The FIR, CCTV and call all concern the same shop, Nandi Mobile Point, on the night of 12 December 2026."
+      },
+      "counter_quotes": [],
+      "finding_id": "F1",
+      "reason": "The call log and the guard's own call at 22:50 show the shutter was already open well before the FIR's 23:30 time, and the FIR itself admits its time came only from the guard. The finding that the FIR timing is wrong is therefore shown.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The statement \"I sat on my chair outside Nandi Mobile Point the whole time and never left it\" (night guard) is wrong.",
+     "kind": "contradiction",
+     "assumes": [
+      "the camera clock is correct"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95,
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69,
+       "quote": "Guard: I had only gone for tea. When I came back it was already open."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E3",
+       "quote": "I sat on my chair outside Nandi Mobile Point the whole time and never left it.",
+       "segment_id": "E3.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 78
+      }
+     ],
+     "id": "F2",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, but the guard's own recorded words at 22:50 admit he left, so the finding does not depend on the camera clock.",
+       "corrected_later": "The guard's later recorded call does not correct the statement; it contradicts it.",
+       "different_occasions": "Both quotes concern the same duty night of 12 December 2026.",
+       "fact_or_hearsay": "The guard's statement is his own direct account, and his call admission is also his own words.",
+       "same_thing": "Both quotes are about the same guard and the same chair outside the same shop."
+      },
+      "counter_quotes": [],
+      "finding_id": "F2",
+      "reason": "The guard's own recorded call says he had gone for tea and returned to find the shutter open, which directly contradicts his claim that he never left his chair. The finding is shown even without the unchecked camera clock.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The statement \"At 11:30 PM I heard the sound of the shutter. I looked and saw nobody\" (night guard) is wrong.",
+     "kind": "contradiction",
+     "assumes": [
+      "the call log time is correct",
+      "the camera clock is correct"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 0,
+       "end": 86,
+       "quote": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77,
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E3",
+       "quote": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody.",
+       "segment_id": "E3.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 70
+      }
+     ],
+     "id": "F3",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 4,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, but the 22:50 call log is independent and shows the guard already knew the shutter was open before 23:30.",
+       "corrected_later": "No correction of the guard's 11:30 PM account appears.",
+       "different_occasions": "The quotes all concern the same night and the same shutter incident.",
+       "fact_or_hearsay": "The guard's 11:30 PM account is his own direct statement, and the call log is a record.",
+       "same_thing": "The quotes concern the same shutter of the same shop on the same night."
+      },
+      "counter_quotes": [],
+      "finding_id": "F3",
+      "reason": "The guard's own call at 22:50 reports the shutter already open, so his later claim that he heard the shutter at 11:30 PM and saw nobody cannot be right. The finding stands on the call log alone, without the unchecked camera clock.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "These do not fit together: \"18 phones are missing from the display counter\" (Owner's statement) and \"Phones in stock at closing: 15\" (Stock register).",
+     "kind": "dispute",
+     "assumes": [],
+     "questioned": [],
+     "supports": [
+      {
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      },
+      {
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      },
+      {
+       "evidence_id": "E1",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72,
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter."
+      }
+     ],
+     "id": "F4",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "No clock or camera is involved; the conflict is between two written records.",
+       "corrected_later": "Neither the owner's statement nor the stock register is corrected or withdrawn.",
+       "different_occasions": "Both records are for the same closing on 12 December 2026, so they cannot describe different occasions.",
+       "fact_or_hearsay": "Both are stated as fact, one by the owner and one in the shop's own register.",
+       "same_thing": "Both quotes concern the phones at Nandi Mobile Point on 12 December 2026."
+      },
+      "counter_quotes": [],
+      "finding_id": "F4",
+      "reason": "The owner says 18 phones are missing while the stock register written at closing shows only 15 phones in stock, and the FIR repeats 18. Both cannot be true without an explanation the evidence does not give.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The clock on the recording shows one person wearing a helmet lifting the shutter without any tool or visible forcing, then leaving on a scooter with a full bag.",
+     "kind": "event",
+     "assumes": [
+      "The camera clock was approximately correct.",
+      "The person on the scooter took the phones from the shop."
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "The same person leaves on a scooter with a full bag. The number plate cannot be read.",
+       "segment_id": "E4.3",
+       "where": "0:40",
+       "start": 40.0,
+       "begin": 40,
+       "end": 125
+      }
+     ],
+     "questioned": [],
+     "id": "F5",
+     "label_before_skeptic": "Inferred",
+     "label": "Inferred",
+     "why": "Only one separate source shows it.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The camera clock is unchecked, but the finding only describes what the recording shows, so the doubtful clock does not affect it.",
+       "corrected_later": "No correction or withdrawal of the CCTV description appears anywhere.",
+       "different_occasions": "Both quotes are from the same continuous recording, 20 seconds apart, so they describe one occasion.",
+       "fact_or_hearsay": "The quotes are direct observations of the recording, not guesses or hearsay.",
+       "same_thing": "Both quotes describe the same person in the same recording, the one who lifts the shutter and then leaves."
+      },
+      "counter_quotes": [],
+      "finding_id": "F5",
+      "reason": "The two CCTV passages directly show a helmeted person lifting the shutter with no tool or forcing and then leaving on a scooter with a full bag, exactly as the finding states.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The night guard told the owner during the 22:50 call that they had gone for tea and found the shutter already open.",
+     "kind": "event",
+     "assumes": [
+      "The call log time is accurate."
+     ],
+     "supports": [
+      {
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      },
+      {
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "questioned": [],
+     "id": "F6",
+     "label_before_skeptic": "Inferred",
+     "label": "Inferred",
+     "why": "Only one separate source shows it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The call log time is not challenged by any other evidence, and the finding does not depend on the camera clock.",
+       "corrected_later": "The guard's later statement does not withdraw the tea explanation; it only contradicts the claim of never leaving the chair.",
+       "different_occasions": "Both quotes are from the same 22:50 call, so they describe one occasion.",
+       "fact_or_hearsay": "The call log and the recorded words are direct record and direct speech, not hearsay.",
+       "same_thing": "The call log identifies the night guard as the caller and the recorded voice is the guard speaking to the owner."
+      },
+      "counter_quotes": [],
+      "finding_id": "F6",
+      "reason": "The call log and the recorded guard's words show that during the 22:50 call the guard said he had gone for tea and found the shutter already open.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "It is unclear how the person on the recording opened the shutter without a tool or visible forcing, since the owner says only they have a key.",
+     "kind": "open question",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E2",
+       "quote": "Only I have a key to the shutter lock. Nobody else has a copy.",
+       "segment_id": "E2.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 62
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      }
+     ],
+     "questioned": [],
+     "id": "F7",
+     "label_before_skeptic": "Unknown",
+     "label": "Unknown",
+     "why": "The evidence does not settle this.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The camera clock is unchecked, but the finding only uses the recording to describe how the shutter was opened, not when.",
+       "corrected_later": "No evidence corrects or withdraws the owner's key statement or the CCTV description.",
+       "different_occasions": "The owner's statement about the key is general, and the CCTV shows the relevant opening, so they concern the same shutter.",
+       "fact_or_hearsay": "The owner states the key fact directly, and the CCTV description is a direct observation.",
+       "same_thing": "Both quotes concern the same shop shutter: the owner's key claim and the recorded opening of that shutter."
+      },
+      "counter_quotes": [],
+      "finding_id": "F7",
+      "reason": "The owner's claim that only he has a key and the recording of the shutter being lifted without a tool or visible forcing leave the method of opening unexplained, so the finding is right.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "It is unclear who the person wearing the helmet on the scooter was, as the number plate cannot be read.",
+     "kind": "open question",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "quote": "The number plate cannot be read.",
+       "segment_id": "E4.3",
+       "where": "0:40",
+       "start": 40.0,
+       "begin": 93,
+       "end": 125
+      }
+     ],
+     "questioned": [],
+     "id": "F8",
+     "label_before_skeptic": "Unknown",
+     "label": "Unknown",
+     "why": "The evidence does not settle this.",
+     "gate": {
+      "ok": true,
+      "checked": 1,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The camera clock is unchecked, but the finding only says the number plate cannot be read, which does not depend on the time.",
+       "corrected_later": "No later evidence identifies the person or corrects the recording.",
+       "different_occasions": "The quote is from the single relevant recording, so there is no question of different occasions.",
+       "fact_or_hearsay": "The unreadable number plate is a direct observation of the recording, not a guess.",
+       "same_thing": "The quote is about the same person on the scooter whose identity the finding says is unclear."
+      },
+      "counter_quotes": [],
+      "finding_id": "F8",
+      "reason": "The recording shows the person leaving on a scooter with an unreadable number plate, and nothing else identifies the person, so the finding is right.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    }
+   ],
+   "cautions": [
+    {
+     "evidence_id": "E4",
+     "text": "Nobody has checked the clock on \"CCTV recording\". Compare it with a correct clock before relying on its times."
+    }
+   ],
+   "stats": {
+    "quotes_checked": 112,
+    "quotes_rejected": 0
+   },
+   "models": {
+    "main": "vertex/zai-org/glm-5.2-maas",
+    "skeptic": "vertex/deepseek-ai/deepseek-v4.1-flash-maas"
+   },
+   "seconds": 62
+  }
+ },
+ {
+  "evidence": [
+   "b245d0d38bf4c1a4f9d22562180dad1f4e027c78f8cf4b7ca40d1175c0bd3bfa",
+   "74867dae50885578af2d9d862c474edd8971f39f488effee1e61bb088eea00bd",
+   "08c19a593c6286e91192d2f98fdf936df2fb317114394fd4238e7e6da7cabfc2",
+   "8211f572d52f6b31bf636b14b46e77b3f1f4db9621283d2ddefbdf8743ce10b5",
+   "590238eff4ed5d72d04a84b9bd5e185c906dab9910d3f560c5907f1016cab355",
+   "fc240b918255117a2411a63b727b31c377686e3ff05bf3a114fa80f5a6b86064",
+   "0123bd58537404c59cd2e387edd3cd3fccd7e0985c1b56ca935eaf07c0471d3f"
+  ],
+  "result": {
+   "made": "2026-12-30T22:27:37+0530",
+   "claims": [
+    {
+     "id": "C1",
+     "links": [
+      {
+       "assumes": [
+        "CCTV clock is correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "reason": "The CCTV shows the shutter being lifted at 22:41 without any forcing, contradicting the FIR's claim that the lock was broken at about 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 0,
+       "end": 129
+      },
+      {
+       "assumes": [
+        "Owner's phone call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Guard: Sir, please come quickly. The shutter of your shop is open.",
+       "reason": "The guard reports the shutter already open at 22:50, before the FIR's claimed time of 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E5.2",
+       "where": "0:03",
+       "start": 3.0,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [
+        "Phone call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The guard reported the open shutter at 22:50, which is about 40 minutes before the FIR's claimed time of 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      }
+     ],
+     "status": "contradicted",
+     "quote": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop.",
+     "segment_id": "E1.2",
+     "speaker": "FIR",
+     "text": "On 12 December 2026 at about 23:30, unknown persons broke the shutter lock of Nandi Mobile Point and entered the shop.",
+     "evidence_id": "E1",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 153
+    },
+    {
+     "id": "C2",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter. Together they are worth about Rs 3,10,000.",
+       "reason": "The owner separately confirms 18 phones missing worth about Rs 3,10,000, matching the FIR.",
+       "relation": "supports",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 90
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "reason": "The stock register lists 15 phones at closing, contradicting the claim that 18 phones were stolen from the display counter.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      }
+     ],
+     "status": "disputed",
+     "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+     "segment_id": "E1.3",
+     "speaker": "FIR",
+     "text": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+     "evidence_id": "E1",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 72
+    },
+    {
+     "id": "C3",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Nandi Mobile Point, stock register. Page for 12 December 2026, written at closing time.",
+       "reason": "The stock register page for 12 December 2026 was written at closing time, consistent with the owner locking up and leaving at 21:00.",
+       "relation": "supports",
+       "segment_id": "E6.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 87
+      },
+      {
+       "assumes": [
+        "the CCTV clock is correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "reason": "The CCTV shows the shutter being lifted without forcing at 22:41, which is consistent with the owner having locked it at 21:00 and left.",
+       "relation": "supports",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      }
+     ],
+     "status": "supported",
+     "quote": "On 12 December 2026 I locked the shutter at 21:00 and went home.",
+     "segment_id": "E2.2",
+     "speaker": "owner",
+     "text": "The owner locked the shutter at 21:00 on 12 December 2026 and went home.",
+     "evidence_id": "E2",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 64
+    },
+    {
+     "id": "C4",
+     "links": [
+      {
+       "assumes": [
+        "CCTV clock is approximately correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "reason": "The person lifts the shutter without any tool or visible forcing, which is consistent with the person having a key or copy.",
+       "relation": "supports",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      },
+      {
+       "assumes": [
+        "the camera clock is approximately correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty.",
+       "reason": "The guard's chair is empty minutes before the shutter is lifted, but this does not bear on who has a key.",
+       "relation": "contradicts",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95
+      }
+     ],
+     "status": "disputed",
+     "quote": "Only I have a key to the shutter lock. Nobody else has a copy.",
+     "segment_id": "E2.3",
+     "speaker": "owner",
+     "text": "Only the owner has a key to the shutter lock and nobody else has a copy.",
+     "evidence_id": "E2",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 62
+    },
+    {
+     "id": "C5",
+     "links": [
+      {
+       "assumes": [
+        "Owner's phone call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The call log confirms the night guard telephoned the owner that night, matching the owner's statement.",
+       "relation": "supports",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Owner: Do not touch anything. I am coming.",
+       "reason": "The owner says they are coming to the shop, supporting that the owner came.",
+       "relation": "supports",
+       "segment_id": "E5.5",
+       "where": "0:17",
+       "start": 17.0,
+       "begin": 0,
+       "end": 42
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Guard: Sir, please come quickly. The shutter of your shop is open.",
+       "reason": "The guard's words to the owner during the call support that the guard telephoned the owner that night.",
+       "relation": "supports",
+       "segment_id": "E5.2",
+       "where": "0:03",
+       "start": 3.0,
+       "begin": 0,
+       "end": 66
+      }
+     ],
+     "status": "supported",
+     "quote": "The night guard telephoned me that night and I came to the shop.",
+     "segment_id": "E2.4",
+     "speaker": "owner",
+     "text": "The night guard telephoned the owner that night and the owner came to the shop.",
+     "evidence_id": "E2",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 64
+    },
+    {
+     "id": "C6",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR separately states 18 phones were stolen from the display counter, matching the owner's claim.",
+       "relation": "supports",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "reason": "The stock register lists 15 phones at closing, contradicting the claim that 18 phones are missing from the display counter.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      }
+     ],
+     "status": "disputed",
+     "quote": "18 phones are missing from the display counter.",
+     "segment_id": "E2.5",
+     "speaker": "owner",
+     "text": "18 phones are missing from the display counter.",
+     "evidence_id": "E2",
+     "where": "para 5",
+     "start": null,
+     "begin": 0,
+     "end": 47
+    },
+    {
+     "id": "C7",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR separately states the same number of phones and the same total value.",
+       "relation": "supports",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      }
+     ],
+     "status": "no evidence",
+     "quote": "Together they are worth about Rs 3,10,000.",
+     "segment_id": "E2.5",
+     "speaker": "owner",
+     "text": "The 18 missing phones are worth about Rs 3,10,000.",
+     "evidence_id": "E2",
+     "where": "para 5",
+     "start": null,
+     "begin": 48,
+     "end": 90
+    },
+    {
+     "id": "C8",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "reason": "The guard admits to leaving during the shift, but this is a short exception and does not contradict the claim that the guard was on duty for the whole period.",
+       "relation": "supports",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      },
+      {
+       "assumes": [
+        "CCTV clock is approximately correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty.",
+       "reason": "The CCTV shows the guard's chair empty at 22:41, within the claimed duty period, contradicting the claim that the guard was on duty throughout.",
+       "relation": "contradicts",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95
+      }
+     ],
+     "status": "disputed",
+     "quote": "On 12 December 2026 I was on duty from 10 PM to 6 AM.",
+     "segment_id": "E3.2",
+     "speaker": "night guard",
+     "text": "The night guard was on duty from 22:00 to 06:00 on 12 December 2026.",
+     "evidence_id": "E3",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 53
+    },
+    {
+     "id": "C9",
+     "links": [
+      {
+       "assumes": [
+        "the CCTV camera clock is approximately correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty.",
+       "reason": "The CCTV shows the guard's chair empty during the shift, contradicting the claim that the guard never left it.",
+       "relation": "contradicts",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "reason": "The guard admits leaving the chair, contradicting the claim that they never left it.",
+       "relation": "contradicts",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "status": "contradicted",
+     "quote": "I sat on my chair outside Nandi Mobile Point the whole time and never left it.",
+     "segment_id": "E3.3",
+     "speaker": "night guard",
+     "text": "The night guard sat on their chair outside Nandi Mobile Point the whole time and never left it.",
+     "evidence_id": "E3",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 78
+    },
+    {
+     "id": "C10",
+     "links": [
+      {
+       "assumes": [
+        "the CCTV camera clock is approximately correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter.",
+       "reason": "The CCTV shows the shutter being lifted at 22:41, not at 23:30, contradicting the claimed time.",
+       "relation": "contradicts",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 0,
+       "end": 86
+      },
+      {
+       "assumes": [
+        "the owner's phone call log time is correct"
+       ],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The guard reported the open shutter at 22:50, which means the sound happened before 23:30, contradicting the claimed time.",
+       "relation": "contradicts",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter",
+       "reason": "The FIR states the incident happened at about 23:30, matching the guard's claimed time for hearing the shutter sound.",
+       "relation": "supports",
+       "segment_id": "E1.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 94
+      }
+     ],
+     "status": "contradicted",
+     "quote": "At 11:30 PM I heard the sound of the shutter.",
+     "segment_id": "E3.4",
+     "speaker": "night guard",
+     "text": "At 23:30 the night guard heard the sound of the shutter.",
+     "evidence_id": "E3",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 45
+    },
+    {
+     "id": "C11",
+     "links": [
+      {
+       "assumes": [
+        "the CCTV camera clock is approximately correct"
+       ],
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter.",
+       "reason": "The CCTV shows a person lifting the shutter, contradicting the claim that the guard looked and saw nobody.",
+       "relation": "contradicts",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 86
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty.",
+       "reason": "The CCTV shows the guard's chair empty at 22:41, making it unlikely the guard was present to look and see nobody at 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95
+      }
+     ],
+     "status": "disputed",
+     "quote": "I looked and saw nobody.",
+     "segment_id": "E3.4",
+     "speaker": "night guard",
+     "text": "The night guard looked and saw nobody.",
+     "evidence_id": "E3",
+     "where": "para 4",
+     "start": null,
+     "begin": 46,
+     "end": 70
+    },
+    {
+     "id": "C12",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR states 18 phones were stolen, which contradicts the register's count of 15 phones in stock at closing.",
+       "relation": "contradicts",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "reason": "The owner states 18 phones are missing, which contradicts the register's count of 15 phones in stock at closing.",
+       "relation": "contradicts",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      }
+     ],
+     "status": "disputed",
+     "quote": "Phones in stock at closing: 15.",
+     "segment_id": "E6.2",
+     "speaker": "stock register",
+     "text": "Phones in stock at closing on 12 December 2026 were 15.",
+     "evidence_id": "E6",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 31
+    },
+    {
+     "id": "C13",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter.",
+       "reason": "The FIR says 18 phones were stolen, but the stock register lists only 15 phones in stock, so the two cannot both be true.",
+       "relation": "contradicts",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "reason": "The owner says 18 phones are missing, but the stock register lists only 15 phones in stock, so the two cannot both be true.",
+       "relation": "contradicts",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      }
+     ],
+     "status": "disputed",
+     "quote": "Phone serial numbers: DEMO-IMEI-01 to DEMO-IMEI-15.",
+     "segment_id": "E6.3",
+     "speaker": "stock register",
+     "text": "The phone serial numbers were DEMO-IMEI-01 to DEMO-IMEI-15.",
+     "evidence_id": "E6",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 51
+    },
+    {
+     "id": "C14",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty.",
+       "reason": "The CCTV clock itself shows 22:41, not 23:30, so the recording's own clock does not show the theft at 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "reason": "The CCTV shows the shutter lifted without forcing, contradicting the claim that the theft happened at 23:30 by breaking the lock.",
+       "relation": "contradicts",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "reason": "The guard called the owner about the open shutter at 22:50, before the claimed 23:30 theft time, so the theft was already known earlier.",
+       "relation": "contradicts",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "reason": "The guard reported the shutter was already open before 22:50, contradicting a claim that the theft occurred at 23:30.",
+       "relation": "contradicts",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I sat on my chair outside Nandi Mobile Point the whole time and never left it.",
+       "reason": "The guard claims to have never left, but the CCTV shows the chair empty and the guard later admitted going for tea, so the guard's presence claim is unreliable.",
+       "relation": "contradicts",
+       "segment_id": "E3.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 78
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter",
+       "reason": "The FIR states the incident time as 23:30, matching the corrected time in the claim.",
+       "relation": "supports",
+       "segment_id": "E1.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 94
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody.",
+       "reason": "The guard reports hearing the shutter sound at 23:30, matching the corrected time in the claim.",
+       "relation": "supports",
+       "segment_id": "E3.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 70
+      }
+     ],
+     "status": "contradicted",
+     "quote": "Correction: the shop's CCTV clock runs 49 minutes slow. The correct time of the theft is 23:30.",
+     "segment_id": "E7.2",
+     "speaker": "anonymous letter",
+     "text": "Correction: the shop's CCTV clock runs 49 minutes slow. The correct time of the theft is 23:30.",
+     "evidence_id": "E7",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 95
+    }
+   ],
+   "timeline": {
+    "passages": [
+     {
+      "time": "21:00",
+      "segment_id": "E2.2",
+      "text": "On 12 December 2026 I locked the shutter at 21:00 and went home."
+     },
+     {
+      "time": "22:00",
+      "segment_id": "E3.2",
+      "text": "On 12 December 2026 I was on duty from 10 PM to 6 AM."
+     },
+     {
+      "time": "22:41",
+      "segment_id": "E4.1",
+      "text": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty."
+     },
+     {
+      "time": "22:41",
+      "segment_id": "E4.2",
+      "text": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible."
+     },
+     {
+      "time": "22:41",
+      "segment_id": "E4.3",
+      "text": "The clock on the screen shows 22:41:50. The same person leaves on a scooter with a full bag. The number plate cannot be read."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.1",
+      "text": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.2",
+      "text": "Guard: Sir, please come quickly. The shutter of your shop is open."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.3",
+      "text": "Owner: Open? Where were you?"
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.4",
+      "text": "Guard: I had only gone for tea. When I came back it was already open."
+     },
+     {
+      "time": "22:50",
+      "segment_id": "E5.5",
+      "text": "Owner: Do not touch anything. I am coming."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E1.2",
+      "text": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E3.4",
+      "text": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E7.2",
+      "text": "Correction: the shop's CCTV clock runs 49 minutes slow. The correct time of the theft is 23:30."
+     },
+     {
+      "time": "06:00",
+      "segment_id": "E3.2",
+      "text": "On 12 December 2026 I was on duty from 10 PM to 6 AM."
+     },
+     {
+      "time": "09:15",
+      "segment_id": "E1.1",
+      "text": "First Information Report No. 000/2026, Purbapara Police Station. Registered on 13 December 2026 at 09:15."
+     }
+    ],
+    "conflicts": []
+   },
+   "rivals": [
+    {
+     "explanation": "A person passing by who noticed the shop was unattended lifted the unforced shutter, took phones, and left on a scooter before the guard returned from a break.",
+     "ratings": {
+      "E1": "against",
+      "E2": "for",
+      "E3": "against",
+      "E4": "for",
+      "E5": "for",
+      "E6": "against"
+     },
+     "would_settle": "Count the phones physically present in the shop and compare the serial numbers against the stock register to establish how many were actually taken."
+    },
+    {
+     "explanation": "Someone who had access to a key opened the shutter without forcing it, took phones, and left on a scooter while the guard was away.",
+     "ratings": {
+      "E1": "against",
+      "E2": "against",
+      "E3": "against",
+      "E4": "for",
+      "E5": "for",
+      "E6": "against"
+     },
+     "would_settle": "Examine the shutter lock for signs of tampering or non-forced opening, and check whether any duplicate key exists that the owner is unaware of."
+    },
+    {
+     "explanation": "The shutter was left unsecured by mistake when the shop was closed, and a person passing by who noticed the shop was unattended lifted it and took phones.",
+     "ratings": {
+      "E1": "against",
+      "E2": "against",
+      "E3": "against",
+      "E4": "for",
+      "E5": "for",
+      "E6": "against"
+     },
+     "would_settle": "Test the shutter lock to determine whether it was secured at closing time or could be lifted without a key."
+    }
+   ],
+   "ranking": {
+    "tied": false,
+    "depends_on": [
+     "E2"
+    ],
+    "doesnt_help": [
+     "E4",
+     "E5",
+     "E6"
+    ],
+    "set_aside": [
+     "E1",
+     "E3",
+     "E7"
+    ]
+   },
+   "findings": [
+    {
+     "text": "The statement \"On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop\" (FIR) is wrong.",
+     "kind": "contradiction",
+     "assumes": [
+      "CCTV clock is correct",
+      "Owner's phone call log time is correct",
+      "Phone call log time is correct"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 0,
+       "end": 129,
+       "quote": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.2",
+       "where": "0:03",
+       "start": 3.0,
+       "begin": 0,
+       "end": 66,
+       "quote": "Guard: Sir, please come quickly. The shutter of your shop is open."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77,
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E1",
+       "quote": "On the night of 12 December 2026 at about 23:30, unknown persons broke the lock of the shutter of Nandi Mobile Point, Station Road, and entered the shop.",
+       "segment_id": "E1.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 153
+      }
+     ],
+     "id": "F1",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 5,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, but the call log at 22:50 independently shows the shutter was already open before 23:30, so the finding stands without the CCTV time.",
+       "corrected_later": "No correction or withdrawal of the FIR timing appears in the evidence.",
+       "different_occasions": "The FIR and the CCTV/call evidence both describe the same night and the same shop shutter.",
+       "fact_or_hearsay": "The FIR time is stated as fact but is only the night guard's account, while the call log is a record.",
+       "same_thing": "The FIR, CCTV and call all concern the same shop, Nandi Mobile Point, on the night of 12 December 2026."
+      },
+      "counter_quotes": [],
+      "finding_id": "F1",
+      "reason": "The call log and the guard's own call at 22:50 show the shutter was already open well before 23:30, so the FIR's 23:30 breaking time cannot be right.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The statement \"I sat on my chair outside Nandi Mobile Point the whole time and never left it\" (night guard) is wrong.",
+     "kind": "contradiction",
+     "assumes": [
+      "the CCTV camera clock is approximately correct"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95,
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69,
+       "quote": "Guard: I had only gone for tea. When I came back it was already open."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E3",
+       "quote": "I sat on my chair outside Nandi Mobile Point the whole time and never left it.",
+       "segment_id": "E3.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 78
+      }
+     ],
+     "id": "F2",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, but the guard's own recorded words at 22:50 admit he had gone for tea, so the finding does not depend on the CCTV time.",
+       "corrected_later": "The guard's later recorded statement contradicts his earlier claim rather than correcting it with support.",
+       "different_occasions": "Both statements are about the same duty night of 12 December 2026.",
+       "fact_or_hearsay": "The guard stated the 'never left' claim as fact, and his own recorded call admits he left.",
+       "same_thing": "Both quotes are about the same guard and the same chair outside the same shop."
+      },
+      "counter_quotes": [],
+      "finding_id": "F2",
+      "reason": "The guard's own recorded call admits he had gone for tea, which directly contradicts his claim that he never left his chair.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The statement \"At 11:30 PM I heard the sound of the shutter. I looked and saw nobody\" (night guard) is wrong.",
+     "kind": "contradiction",
+     "assumes": [
+      "the CCTV camera clock is approximately correct",
+      "the owner's phone call log time is correct"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 0,
+       "end": 86,
+       "quote": "The clock on the screen shows 22:41:30. One person wearing a helmet lifts the shutter."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77,
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+      },
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95,
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E3",
+       "quote": "At 11:30 PM I heard the sound of the shutter. I looked and saw nobody.",
+       "segment_id": "E3.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 70
+      }
+     ],
+     "id": "F3",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 5,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, but the call log at 22:50 and the guard's own admission that the shutter was already open before 23:30 do not depend on it.",
+       "corrected_later": "No correction of the guard's 11:30 PM account appears.",
+       "different_occasions": "The guard's 11:30 PM account and the 22:50 call are about the same night and the same shutter.",
+       "fact_or_hearsay": "The guard stated the 11:30 PM account as fact, but his own call shows the shutter was open earlier.",
+       "same_thing": "Both concern the same guard, the same shop and the same night."
+      },
+      "counter_quotes": [],
+      "finding_id": "F3",
+      "reason": "The guard's own call at 22:50 says the shutter was already open, so his claim to have heard the shutter only at 11:30 PM cannot be right.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The statement \"Correction: the shop's CCTV clock runs 49 minutes slow. The correct time of the theft is 23:30\" (anonymous letter) is wrong.",
+     "kind": "contradiction",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 95,
+       "quote": "The clock on the screen shows 12-12-2026 22:41:10. The guard's chair outside the shop is empty."
+      },
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129,
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77,
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50."
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69,
+       "quote": "Guard: I had only gone for tea. When I came back it was already open."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E7",
+       "quote": "Correction: the shop's CCTV clock runs 49 minutes slow. The correct time of the theft is 23:30.",
+       "segment_id": "E7.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 95
+      }
+     ],
+     "id": "F4",
+     "label_before_skeptic": "Confirmed",
+     "label": "Inferred",
+     "why": "The anonymous letter is unsupported and nobody stands behind it, so the evidence does not show that its correction is wrong; the finding goes beyond what the quotes establish.",
+     "gate": {
+      "ok": true,
+      "checked": 6,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, so it cannot confirm or refute the anonymous claim that it runs 49 minutes slow; the call log at 22:50 shows the shutter already open, which is inconsistent with a 23:30 theft.",
+       "corrected_later": "No separate evidence supports the anonymous correction; the call log and guard's admission point the other way.",
+       "different_occasions": "The anonymous letter and the other evidence all refer to the same theft on the same night.",
+       "fact_or_hearsay": "The anonymous letter is unsupported hearsay, and the evidence does not show it to be wrong.",
+       "same_thing": "The anonymous letter and the other quotes concern the same CCTV clock and the same theft time."
+      },
+      "counter_quotes": [],
+      "finding_id": "F4",
+      "reason": "The anonymous letter is unsupported and nobody stands behind it, so the evidence does not show that its correction is wrong; the finding goes beyond what the quotes establish.",
+      "unrelated_quotes": [],
+      "verdict": "finding is not shown directly",
+      "verdicts": [
+       "finding is not shown directly",
+       "finding is not shown directly",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "These do not fit together: \"18 phones are missing from the display counter\" (Owner's statement) and \"Phones in stock at closing: 15\" (Stock register).",
+     "kind": "dispute",
+     "assumes": [],
+     "questioned": [],
+     "supports": [
+      {
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      },
+      {
+       "evidence_id": "E6",
+       "quote": "Phones in stock at closing: 15.",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 31
+      },
+      {
+       "evidence_id": "E1",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72,
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter."
+      }
+     ],
+     "id": "F5",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "No clock or record issue affects the comparison of the two documents.",
+       "corrected_later": "No correction or withdrawal of either figure appears in the evidence.",
+       "different_occasions": "Both figures refer to the same shop and the same night, so they are not different occasions.",
+       "fact_or_hearsay": "Both are stated as fact, one by the owner and one in the shop's own register.",
+       "same_thing": "Both quotes concern the phones at Nandi Mobile Point on 12 December 2026."
+      },
+      "counter_quotes": [],
+      "finding_id": "F5",
+      "reason": "The owner says 18 phones are missing while the stock register written at closing shows only 15 phones in stock, so the two documents cannot both be true without an explanation the evidence does not give.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The CCTV recording shows one person wearing a helmet lift the shutter without any tool or forcing and leave on a scooter with a full bag.",
+     "kind": "event",
+     "assumes": [
+      "the CCTV recording shows the actual event at the shop"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "The same person leaves on a scooter with a full bag. The number plate cannot be read.",
+       "segment_id": "E4.3",
+       "where": "0:40",
+       "start": 40.0,
+       "begin": 40,
+       "end": 125
+      }
+     ],
+     "questioned": [],
+     "id": "F6",
+     "label_before_skeptic": "Inferred",
+     "label": "Inferred",
+     "why": "Only one separate source shows it.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The camera clock is unchecked, but the finding only describes what the recording shows, not the real time, so it survives.",
+       "corrected_later": "No correction or withdrawal of the CCTV description appears.",
+       "different_occasions": "Both quotes are from the same continuous recording of the same incident.",
+       "fact_or_hearsay": "The recording is direct video evidence, not a guess or hearsay.",
+       "same_thing": "Both quotes describe the same person and the same sequence at the shop shutter."
+      },
+      "counter_quotes": [],
+      "finding_id": "F6",
+      "reason": "The CCTV recording itself shows one helmeted person lift the shutter with no tool or forcing and leave on a scooter with a full bag, exactly as the finding states.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The night guard told the owner by phone that the shutter was open and that the guard had gone for tea.",
+     "kind": "event",
+     "assumes": [
+      "the call log time is accurate"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E5",
+       "quote": "Call log: incoming call from the night guard to the owner, 12-12-2026, 22:50.",
+       "segment_id": "E5.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 77
+      },
+      {
+       "evidence_id": "E5",
+       "quote": "Guard: Sir, please come quickly. The shutter of your shop is open.",
+       "segment_id": "E5.2",
+       "where": "0:03",
+       "start": 3.0,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "questioned": [],
+     "id": "F7",
+     "label_before_skeptic": "Inferred",
+     "label": "Inferred",
+     "why": "Only one separate source shows it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The call log time is from the owner's phone and is not disputed; the finding does not depend on the exact time anyway.",
+       "corrected_later": "No correction or withdrawal of the call appears.",
+       "different_occasions": "All quotes are from the same recorded call.",
+       "fact_or_hearsay": "The call is a recording of the guard's own words, not hearsay.",
+       "same_thing": "The quotes concern the same call between the night guard and the owner."
+      },
+      "counter_quotes": [],
+      "finding_id": "F7",
+      "reason": "The recorded call shows the night guard telling the owner the shutter was open and that he had gone for tea, which is what the finding says.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The stock register lists 15 serial numbers (DEMO-IMEI-01 to DEMO-IMEI-15), which does not account for 18 missing phones claimed by the owner.",
+     "kind": "dispute",
+     "assumes": [
+      "the stock register accurately recorded serial numbers at closing"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E6",
+       "quote": "Phone serial numbers: DEMO-IMEI-01 to DEMO-IMEI-15.",
+       "segment_id": "E6.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 51
+      },
+      {
+       "evidence_id": "E2",
+       "quote": "18 phones are missing from the display counter.",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 47
+      },
+      {
+       "evidence_id": "E1",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 72,
+       "quote": "18 mobile phones worth Rs 3,10,000 were stolen from the display counter."
+      }
+     ],
+     "questioned": [],
+     "id": "F8",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "No clock or record issue affects the comparison of the register and the claimed number of missing phones.",
+       "corrected_later": "No correction or withdrawal of the register or the owner's figure appears.",
+       "different_occasions": "The register page and the owner's claim both refer to the same closing on 12 December 2026.",
+       "fact_or_hearsay": "Both the register entry and the owner's claim are stated as fact.",
+       "same_thing": "Both quotes concern the phones in stock at Nandi Mobile Point on 12 December 2026."
+      },
+      "counter_quotes": [],
+      "finding_id": "F8",
+      "reason": "The stock register lists only 15 serial numbers while the owner and the FIR claim 18 phones were stolen, so the register does not account for the claimed 18.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "It is unclear how the person on CCTV opened the shutter without a tool or forcing, given the owner says only they have a key.",
+     "kind": "open question",
+     "assumes": [
+      "the owner's statement about sole key possession is a factual claim worth testing"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E2",
+       "quote": "Only I have a key to the shutter lock. Nobody else has a copy.",
+       "segment_id": "E2.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 62
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "One person wearing a helmet lifts the shutter. No tool is seen and no forcing is visible.",
+       "segment_id": "E4.2",
+       "where": "0:20",
+       "start": 20.0,
+       "begin": 40,
+       "end": 129
+      }
+     ],
+     "questioned": [],
+     "id": "F9",
+     "label_before_skeptic": "Unknown",
+     "label": "Unknown",
+     "why": "The evidence does not settle this.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The CCTV clock is unchecked, but the finding only says the method is unclear, and the owner's key claim does not depend on the clock.",
+       "corrected_later": "No correction or withdrawal of either statement appears.",
+       "different_occasions": "Both refer to the same shutter on the same night, so no different occasion is involved.",
+       "fact_or_hearsay": "The owner's key statement is stated as fact; the CCTV observation is a direct recording, not hearsay.",
+       "same_thing": "Both quotes concern the same shop shutter on the night of 12 December 2026."
+      },
+      "counter_quotes": [],
+      "finding_id": "F9",
+      "reason": "The owner says only they have a key, while the CCTV shows the shutter being lifted with no tool or forcing, so the method of opening is genuinely unexplained. The finding only states that it is unclear, which the quotes support.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "It is unclear whether the night guard was on duty the whole time, since the guard told the owner they had gone for tea but also stated they never left the chair.",
+     "kind": "open question",
+     "assumes": [
+      "the guard's claim of continuous presence is a factual claim worth testing"
+     ],
+     "supports": [
+      {
+       "evidence_id": "E3",
+       "quote": "I sat on my chair outside Nandi Mobile Point the whole time and never left it.",
+       "segment_id": "E3.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 78
+      },
+      {
+       "evidence_id": "E5",
+       "quote": "Guard: I had only gone for tea. When I came back it was already open.",
+       "segment_id": "E5.4",
+       "where": "0:11",
+       "start": 11.0,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "questioned": [],
+     "id": "F10",
+     "label_before_skeptic": "Unknown",
+     "label": "Unknown",
+     "why": "The evidence does not settle this.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The call log time is not challenged, and the contradiction does not depend on the exact time.",
+       "corrected_later": "No correction or withdrawal of either statement appears.",
+       "different_occasions": "The guard's 'never left' claim covers the whole 10 PM to 6 AM shift, which includes the time of the tea break, so the two statements cannot be about different occasions.",
+       "fact_or_hearsay": "Both statements are the guard's own words, one in a recorded call and one in a formal statement.",
+       "same_thing": "Both quotes are about the same guard's whereabouts during the same night shift."
+      },
+      "counter_quotes": [],
+      "finding_id": "F10",
+      "reason": "The guard told the owner he had gone for tea, but in his statement said he never left his chair, so his presence on duty the whole time is genuinely unclear. The finding is limited to that lack of clarity and is supported by the quotes.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    }
+   ],
+   "cautions": [
+    {
+     "evidence_id": "E4",
+     "text": "Nobody has checked the clock on \"CCTV recording\". Compare it with a correct clock before relying on its times."
+    }
+   ],
+   "stats": {
+    "quotes_checked": 120,
+    "quotes_rejected": 0
+   },
+   "models": {
+    "main": "vertex/zai-org/glm-5.2-maas",
+    "skeptic": "vertex/deepseek-ai/deepseek-v4.1-flash-maas"
+   },
+   "seconds": 58
+  }
+ },
+ {
+  "evidence": [
+   "e2b747485c84e780c9e14fcd6caae28a0d9f5421055cb34ba5e8d5b81d9da022",
+   "9cb2b83e9250fff8d3a76ee2bb2a4bdac94a109fd15188e015b07725c6c6d317",
+   "8e3db4279dd8c682fcae39c79f2f773146ff28437d32337df81fec4e1409b838",
+   "384c7220a0286b32063f9dbdf5afee9a9bfca465a60b2c4bc906ca890e267007",
+   "67dbc5a7c94e52dbc6078cd913128c1e7508815f259af37ea276abee9e96e9cb",
+   "b8cf3ca3d1d0fc9b77a0e0321d046a9ce0aeef78d94c2214f6631969a3a2093c",
+   "c1c689c3066a6348f14e1d2a7416eb611f2ac474c261a01e71a9d2cd2af0d083",
+   "2d9f749e598a90ff52d5b5eafad1b38d487552e609d01edb2aa60ee984c15ebc",
+   "74c60b09d140f4d74491fa35f9d62a5de8d55b34542c2fe441fe6f6d38193a29",
+   "b3491b5a68018db98c527acadf4efbbfa72f2e5aa43af88a2413d4f3c0ff2098",
+   "7e754c68be2abd9367f7fb92b88868a6d1fe016592d099614f0d00fe4ca58a73"
+  ],
+  "result": {
+   "made": "2026-12-30T22:27:37+0530",
+   "claims": [
+    {
+     "id": "C1",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "I did not tell anyone, and did not report it, until about 9:30 AM.",
+       "reason": "The spouse's report at about 9:30 AM is earlier than the 1:30 PM emergency call, but does not contradict it since both could have occurred.",
+       "relation": "supports",
+       "segment_id": "E5.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      }
+     ],
+     "status": "supported",
+     "quote": "The emergency call from the house came at about 1:30 PM on 22 June 2013.",
+     "segment_id": "E1.1",
+     "speaker": "police theft report",
+     "text": "The emergency call from the house came at about 1:30 PM on 22 June 2013.",
+     "evidence_id": "E1",
+     "where": "para 1",
+     "start": null,
+     "begin": 14,
+     "end": 86
+    },
+    {
+     "id": "C2",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "Someone stole the mailbox between about 6 PM on 21 June 2013 and about 5:30 AM on 22 June 2013.",
+       "reason": "The complainant's statement confirms the mailbox was stolen.",
+       "relation": "supports",
+       "segment_id": "E2.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 95
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "The man rocks the mailbox, lifts it off its post and puts it on the back seat of the sedan.",
+       "reason": "The CCTV recording shows a man taking the mailbox.",
+       "relation": "supports",
+       "segment_id": "E4.3",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 91
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "I went out to surf between 5:30 AM and 6 AM on 22 June 2013 and noticed that our mailbox was not there.",
+       "reason": "The spouse confirms the mailbox was gone by the morning of 22 June 2013.",
+       "relation": "supports",
+       "segment_id": "E5.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 103
+      }
+     ],
+     "status": "supported",
+     "quote": "The complainant reported that the mailbox in front of the house had been stolen.",
+     "segment_id": "E1.2",
+     "speaker": "police theft report",
+     "text": "The mailbox in front of the house had been stolen.",
+     "evidence_id": "E1",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 80
+    },
+    {
+     "id": "C3",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I checked the camera system and watched the recording at the house before I removed the hard drive.",
+       "reason": "The technician watched the recording at the house before removing the hard drive at 8:59 AM, which is before the 1:30 PM emergency call, contradicting the claim that the recording had not been reviewed yet.",
+       "relation": "contradicts",
+       "segment_id": "E3.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 99
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "We will be reviewing our security camera and will give the recording to the police when it becomes available.",
+       "reason": "The complainant's 22 June statement says they will review the camera, suggesting it had not been reviewed yet at that time.",
+       "relation": "supports",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 109
+      }
+     ],
+     "status": "disputed",
+     "quote": "The complainant said that the house has security cameras, but that the recording had not been reviewed yet.",
+     "segment_id": "E1.3",
+     "speaker": "police theft report",
+     "text": "The house has security cameras, but the recording had not been reviewed yet.",
+     "evidence_id": "E1",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 107
+    },
+    {
+     "id": "C4",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013.",
+       "reason": "The technician took the hard drive at 8:59 AM, before the 1:30 PM emergency call, contradicting the claim that the complainant was waiting for a relative to take the recording out and would then hand it over.",
+       "relation": "contradicts",
+       "segment_id": "E3.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 106
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "After that call I told Officer 1 to send a technician to the house for the hard drive.",
+       "reason": "The unit head says they ordered a technician to the house for the hard drive, contradicting the claim that the complainant was waiting for a relative to extract the recording.",
+       "relation": "contradicts",
+       "segment_id": "E6.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 86
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "We will be reviewing our security camera and will give the recording to the police when it becomes available.",
+       "reason": "The complainant says they will give the recording to police, consistent with the claim that they intended to hand it over.",
+       "relation": "supports",
+       "segment_id": "E2.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 109
+      }
+     ],
+     "status": "disputed",
+     "quote": "The complainant was waiting for a relative to take the recording out of the system, and would then call the police and hand it over.",
+     "segment_id": "E1.4",
+     "speaker": "police theft report",
+     "text": "The complainant was waiting for a relative to take the recording out of the system and would then hand it over to police.",
+     "evidence_id": "E1",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 132
+    },
+    {
+     "id": "C5",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "It was a white cast-iron mailbox with a red flag and a shingled roof, worth about $380.",
+       "reason": "The complainant values the mailbox at about $380, which is close to but not the same as the $375 in the claim.",
+       "relation": "contradicts",
+       "segment_id": "E2.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 87
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E10",
+       "quote": "That model was sold for about $150 in 2013.",
+       "reason": "The mailbox designer says the model sold for about $150, which is far below the $375 valuation in the claim.",
+       "relation": "contradicts",
+       "segment_id": "E10.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 43
+      }
+     ],
+     "status": "disputed",
+     "quote": "A police officer valued the mailbox at $375.",
+     "segment_id": "E1.5",
+     "speaker": "police theft report",
+     "text": "A police officer valued the mailbox at $375.",
+     "evidence_id": "E1",
+     "where": "para 5",
+     "start": null,
+     "begin": 0,
+     "end": 44
+    },
+    {
+     "id": "C6",
+     "links": [],
+     "status": "no evidence",
+     "quote": "Under the law of the place, theft is a serious offence only when the property is worth more than $300.",
+     "segment_id": "E1.6",
+     "speaker": "police theft report",
+     "text": "Theft is a serious offence only when the property is worth more than $300.",
+     "evidence_id": "E1",
+     "where": "para 6",
+     "start": null,
+     "begin": 0,
+     "end": 102
+    },
+    {
+     "id": "C7",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "Home security camera, night of 21 June 2013, between about 11:30 PM and midnight.",
+       "reason": "The recording shows the mailbox being taken during the claimed time window, between 6 PM on 21 June and 5:30 AM on 22 June.",
+       "relation": "supports",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 81
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "I went out to surf between 5:30 AM and 6 AM on 22 June 2013 and noticed that our mailbox was not there.",
+       "reason": "The mailbox was already gone by 5:30 AM, consistent with the claim that the theft occurred before that time.",
+       "relation": "supports",
+       "segment_id": "E5.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 103
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "The man rocks the mailbox, lifts it off its post and puts it on the back seat of the sedan.",
+       "reason": "The recording shows the mailbox being taken during the claimed time window, supporting that the theft occurred in that period.",
+       "relation": "supports",
+       "segment_id": "E4.3",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 91
+      }
+     ],
+     "status": "supported",
+     "quote": "Someone stole the mailbox between about 6 PM on 21 June 2013 and about 5:30 AM on 22 June 2013.",
+     "segment_id": "E2.2",
+     "speaker": "complainant",
+     "text": "Someone stole the mailbox between about 6 PM on 21 June 2013 and about 5:30 AM on 22 June 2013.",
+     "evidence_id": "E2",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 95
+    },
+    {
+     "id": "C8",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "A police officer valued the mailbox at $375.",
+       "reason": "The police officer's valuation of $375 differs from the complainant's estimate of about $380, giving a different number for the same property.",
+       "relation": "contradicts",
+       "segment_id": "E1.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 44
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E10",
+       "quote": "That model was sold for about $150 in 2013.",
+       "reason": "The designer states the mailbox model sold for about $150, far below the complainant's claimed value of about $380.",
+       "relation": "contradicts",
+       "segment_id": "E10.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 43
+      }
+     ],
+     "status": "disputed",
+     "quote": "It was a white cast-iron mailbox with a red flag and a shingled roof, worth about $380.",
+     "segment_id": "E2.3",
+     "speaker": "complainant",
+     "text": "The mailbox was a white cast-iron mailbox with a red flag and a shingled roof, worth about $380.",
+     "evidence_id": "E2",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 87
+    },
+    {
+     "id": "C9",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "The man in the recording is the uncle. I know how the uncle walks.",
+       "reason": "The spouse identifies the man in the recording as the uncle, contradicting the claim that there were no known suspects.",
+       "relation": "contradicts",
+       "segment_id": "E5.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E11",
+       "quote": "Statement of the uncle, who was arrested on 29 June 2013.",
+       "reason": "The uncle was arrested in connection with the theft, contradicting the claim that there were no known suspects.",
+       "relation": "contradicts",
+       "segment_id": "E11.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 57
+      }
+     ],
+     "status": "disputed",
+     "quote": "There are no known suspects at this time.",
+     "segment_id": "E2.4",
+     "speaker": "complainant",
+     "text": "There are no known suspects at this time.",
+     "evidence_id": "E2",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 41
+    },
+    {
+     "id": "C10",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013.",
+       "reason": "The technician took the hard drive on 22 June, before the complainant's statement was made, so the recording was already in police hands and the complainant could not review and hand it over later.",
+       "relation": "contradicts",
+       "segment_id": "E3.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 106
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "The complainant was waiting for a relative to take the recording out of the system, and would then call the police and hand it over.",
+       "reason": "The FIR records the complainant's plan to hand over the recording to police, matching the stated intention.",
+       "relation": "supports",
+       "segment_id": "E1.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 132
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I checked the camera system and watched the recording at the house before I removed the hard drive.",
+       "reason": "The technician watched the recording at the house before removing the hard drive, showing the recording was already available.",
+       "relation": "contradicts",
+       "segment_id": "E3.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 99
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "After that call I told Officer 1 to send a technician to the house for the hard drive.",
+       "reason": "The unit head ordered the technician to retrieve the hard drive, contradicting the claim that the complainant would hand over the recording when it became available.",
+       "relation": "contradicts",
+       "segment_id": "E6.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 86
+      }
+     ],
+     "status": "disputed",
+     "quote": "We will be reviewing our security camera and will give the recording to the police when it becomes available.",
+     "segment_id": "E2.5",
+     "speaker": "complainant",
+     "text": "The complainant will review the security camera and give the recording to police when it becomes available.",
+     "evidence_id": "E2",
+     "where": "para 5",
+     "start": null,
+     "begin": 0,
+     "end": 109
+    },
+    {
+     "id": "C11",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "The man in the recording is thin. The uncle is a thick-set man with hardly any neck.",
+       "reason": "The technician describes the man in the recording as thin and the uncle as thick-set, making it unlikely they are the same person.",
+       "relation": "contradicts",
+       "segment_id": "E3.6",
+       "where": "para 6",
+       "start": null,
+       "begin": 0,
+       "end": 84
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "The man in the recording is the uncle. I know how the uncle walks.",
+       "reason": "The spouse independently identifies the man in the recording as the uncle, supporting the complainant's identification.",
+       "relation": "supports",
+       "segment_id": "E5.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E11",
+       "quote": "The man in the recording is not me. I did not take the mailbox.",
+       "reason": "The uncle denies being the man in the recording, contradicting the complainant's identification.",
+       "relation": "contradicts",
+       "segment_id": "E11.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 63
+      }
+     ],
+     "status": "disputed",
+     "quote": "I have watched the recording. The man who takes the mailbox is my uncle.",
+     "segment_id": "E2.7",
+     "speaker": "complainant",
+     "text": "The complainant watched the recording and says the man who takes the mailbox is the uncle.",
+     "evidence_id": "E2",
+     "where": "para 7",
+     "start": null,
+     "begin": 0,
+     "end": 72
+    },
+    {
+     "id": "C12",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "After that call I told Officer 1 to send a technician to the house for the hard drive.",
+       "reason": "The unit head says they directed a technician to be sent to the house for the hard drive, supporting that the technician went to the house.",
+       "relation": "supports",
+       "segment_id": "E6.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 86
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E7",
+       "quote": "the technician was at a bank, doing personal banking, on the morning of 22 June 2013.",
+       "reason": "Bank records place the technician at a bank on the morning of 22 June, which may conflict with the technician being at the house at 8:59 AM that same morning.",
+       "relation": "contradicts",
+       "segment_id": "E7.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 46,
+       "end": 131
+      }
+     ],
+     "status": "disputed",
+     "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013.",
+     "segment_id": "E3.2",
+     "speaker": "police technician",
+     "text": "The technician went to the complainant's house and took the hard drive at 8:59 AM on 22 June 2013.",
+     "evidence_id": "E3",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 106
+    },
+    {
+     "id": "C13",
+     "links": [],
+     "status": "no evidence",
+     "quote": "The only person I met at the house was Officer 2.",
+     "segment_id": "E3.3",
+     "speaker": "police technician",
+     "text": "The only person the technician met at the house was Officer 2.",
+     "evidence_id": "E3",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 49
+    },
+    {
+     "id": "C14",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "The complainant said that the house has security cameras, but that the recording had not been reviewed yet.",
+       "reason": "The FIR says the recording had not been reviewed yet, which may contradict the technician's claim to have watched it at the house before removing the hard drive.",
+       "relation": "contradicts",
+       "segment_id": "E1.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 107
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E1",
+       "quote": "The complainant was waiting for a relative to take the recording out of the system",
+       "reason": "The complainant was waiting for a relative to extract the recording, suggesting it had not yet been reviewed by the technician.",
+       "relation": "contradicts",
+       "segment_id": "E1.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 82
+      }
+     ],
+     "status": "disputed",
+     "quote": "I checked the camera system and watched the recording at the house before I removed the hard drive.",
+     "segment_id": "E3.4",
+     "speaker": "police technician",
+     "text": "The technician checked the camera system and watched the recording at the house before removing the hard drive.",
+     "evidence_id": "E3",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 99
+    },
+    {
+     "id": "C15",
+     "links": [],
+     "status": "no evidence",
+     "quote": "I copied the recordings of two of the six cameras. I handed in the clips as evidence on 1 July 2013.",
+     "segment_id": "E3.5",
+     "speaker": "police technician",
+     "text": "The technician copied recordings of two of six cameras and handed in the clips as evidence on 1 July 2013.",
+     "evidence_id": "E3",
+     "where": "para 5",
+     "start": null,
+     "begin": 0,
+     "end": 100
+    },
+    {
+     "id": "C16",
+     "links": [
+      {
+       "assumes": [
+        "the recording accurately depicts the man's build"
+       ],
+       "evidence_id": "E4",
+       "quote": "A man in shorts, a long-sleeved shirt and a cap gets out of a light-coloured sedan and walks to the mailbox.",
+       "reason": "The CCTV recording shows a man taking the mailbox, but the dark and grainy picture does not clearly confirm or contradict the technician's description of the man as thin.",
+       "relation": "supports",
+       "segment_id": "E4.2",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 108
+      },
+      {
+       "assumes": [
+        "the spouse can reliably identify build from the recording"
+       ],
+       "evidence_id": "E5",
+       "quote": "The man in the recording is the uncle. I know how the uncle walks.",
+       "reason": "The spouse identifies the man in the recording as the uncle, which contradicts the technician's implication that the man's build does not match the uncle.",
+       "relation": "contradicts",
+       "segment_id": "E5.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [
+        "the complainant can reliably identify the person in the recording"
+       ],
+       "evidence_id": "E2",
+       "quote": "I have watched the recording. The man who takes the mailbox is my uncle.",
+       "reason": "The complainant identifies the man in the recording as the uncle, contradicting the technician's description that the man's build does not match the uncle.",
+       "relation": "contradicts",
+       "segment_id": "E2.7",
+       "where": "para 7",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      }
+     ],
+     "status": "disputed",
+     "quote": "The man in the recording is thin. The uncle is a thick-set man with hardly any neck.",
+     "segment_id": "E3.6",
+     "speaker": "police technician",
+     "text": "The man in the recording is thin, but the uncle is a thick-set man with hardly any neck.",
+     "evidence_id": "E3",
+     "where": "para 6",
+     "start": null,
+     "begin": 0,
+     "end": 84
+    },
+    {
+     "id": "C17",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "Someone stole the mailbox between about 6 PM on 21 June 2013 and about 5:30 AM on 22 June 2013.",
+       "reason": "The complainant's statement sets the theft window ending at about 5:30 AM, consistent with the spouse noticing the mailbox gone between 5:30 and 6 AM.",
+       "relation": "supports",
+       "segment_id": "E2.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 95
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "The man rocks the mailbox, lifts it off its post and puts it on the back seat of the sedan. This takes about 30 seconds.",
+       "reason": "The CCTV recording shows the mailbox being taken around 11:30 PM on 21 June, which is consistent with the spouse finding it gone by 5:30 AM.",
+       "relation": "supports",
+       "segment_id": "E4.3",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 120
+      }
+     ],
+     "status": "supported",
+     "quote": "I went out to surf between 5:30 AM and 6 AM on 22 June 2013 and noticed that our mailbox was not there.",
+     "segment_id": "E5.2",
+     "speaker": "complainant's spouse",
+     "text": "The spouse went out to surf between 5:30 AM and 6 AM on 22 June 2013 and noticed the mailbox was not there.",
+     "evidence_id": "E5",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 103
+    },
+    {
+     "id": "C18",
+     "links": [
+      {
+       "assumes": [
+        "the telephone records are complete and accurate"
+       ],
+       "evidence_id": "E8",
+       "quote": "there is no call from the complainant's spouse at about 9 AM on 22 June 2013.",
+       "reason": "The telephone records show no call from the spouse at about 9 AM, which is consistent with the spouse not reporting the theft until about 9:30 AM.",
+       "relation": "supports",
+       "segment_id": "E8.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 76,
+       "end": 153
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "The complainant's spouse telephoned me at about 9 AM on 22 June 2013.",
+       "reason": "The unit head says the spouse called at about 9 AM, which would contradict the spouse's claim of not telling anyone until about 9:30 AM.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "status": "disputed",
+     "quote": "I did not tell anyone, and did not report it, until about 9:30 AM.",
+     "segment_id": "E5.3",
+     "speaker": "complainant's spouse",
+     "text": "The spouse did not tell anyone or report it until about 9:30 AM.",
+     "evidence_id": "E5",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 66
+    },
+    {
+     "id": "C19",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "The man in the recording is thin. The uncle is a thick-set man with hardly any neck.",
+       "reason": "The technician says the man in the recording is thin while the uncle is thick-set, contradicting the claim that the man is the uncle.",
+       "relation": "contradicts",
+       "segment_id": "E3.6",
+       "where": "para 6",
+       "start": null,
+       "begin": 0,
+       "end": 84
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E11",
+       "quote": "The man in the recording is not me. I did not take the mailbox.",
+       "reason": "The uncle directly denies being the man in the recording, contradicting the spouse's identification.",
+       "relation": "contradicts",
+       "segment_id": "E11.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 63
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E11",
+       "quote": "My car is a sports car, not a sedan.",
+       "reason": "The uncle says his car is a sports car, while the recording shows a light-coloured sedan, indirectly contradicting the identification.",
+       "relation": "contradicts",
+       "segment_id": "E11.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 36
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E2",
+       "quote": "The man who takes the mailbox is my uncle.",
+       "reason": "The complainant also identifies the man in the recording as the uncle, which supports that the spouse is not alone in this identification.",
+       "relation": "supports",
+       "segment_id": "E2.7",
+       "where": "para 7",
+       "start": null,
+       "begin": 30,
+       "end": 72
+      }
+     ],
+     "status": "disputed",
+     "quote": "The man in the recording is the uncle. I know how the uncle walks.",
+     "segment_id": "E5.4",
+     "speaker": "complainant's spouse",
+     "text": "The spouse says the man in the recording is the uncle, based on knowing how the uncle walks.",
+     "evidence_id": "E5",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 66
+    },
+    {
+     "id": "C20",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E8",
+       "quote": "there is no call from the complainant's spouse at about 9 AM on 22 June 2013",
+       "reason": "Telephone records show no call from the spouse at about 9 AM, directly contradicting the claim that such a call was made.",
+       "relation": "contradicts",
+       "segment_id": "E8.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 76,
+       "end": 152
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "I did not tell anyone, and did not report it, until about 9:30 AM.",
+       "reason": "The spouse says they did not tell anyone or report it until about 9:30 AM, which makes a 9 AM call to the unit head unlikely but not impossible if the 9:30 AM report was to someone else.",
+       "relation": "contradicts",
+       "segment_id": "E5.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E9",
+       "quote": "Golf tournament records: the head of the unit was playing in a tournament on the morning of 22 June 2013.",
+       "reason": "The unit head was playing in a golf tournament on the morning of 22 June, which makes it less likely they were at home receiving a call as claimed.",
+       "relation": "contradicts",
+       "segment_id": "E9.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 105
+      }
+     ],
+     "status": "contradicted",
+     "quote": "The complainant's spouse telephoned me at about 9 AM on 22 June 2013.",
+     "segment_id": "E6.2",
+     "speaker": "head of police unit",
+     "text": "The complainant's spouse telephoned the unit head at about 9 AM on 22 June 2013.",
+     "evidence_id": "E6",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 69
+    },
+    {
+     "id": "C21",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E9",
+       "quote": "the head of the unit was playing in a tournament on the morning of 22 June 2013.",
+       "reason": "Golf tournament records place the unit head at a tournament on the morning of 22 June 2013, contradicting the claim that the unit head was at home watering the lawn when the call came.",
+       "relation": "contradicts",
+       "segment_id": "E9.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 25,
+       "end": 105
+      }
+     ],
+     "status": "disputed",
+     "quote": "I was at home watering my lawn when the call came.",
+     "segment_id": "E6.3",
+     "speaker": "head of police unit",
+     "text": "The unit head was at home watering the lawn when the call came.",
+     "evidence_id": "E6",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 50
+    },
+    {
+     "id": "C22",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013.",
+       "reason": "The technician took the hard drive at 8:59 AM, which is before the claimed 9 AM call, so the technician's dispatch cannot have resulted from a call that had not yet happened.",
+       "relation": "contradicts",
+       "segment_id": "E3.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 106
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E8",
+       "quote": "there is no call from the complainant's spouse at about 9 AM on 22 June 2013",
+       "reason": "If there was no call at about 9 AM, then the unit head could not have told Officer 1 to send a technician after that call.",
+       "relation": "contradicts",
+       "segment_id": "E8.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 76,
+       "end": 152
+      }
+     ],
+     "status": "contradicted",
+     "quote": "After that call I told Officer 1 to send a technician to the house for the hard drive.",
+     "segment_id": "E6.4",
+     "speaker": "head of police unit",
+     "text": "After that call the unit head told Officer 1 to send a technician to the house for the hard drive.",
+     "evidence_id": "E6",
+     "where": "para 4",
+     "start": null,
+     "begin": 0,
+     "end": 86
+    },
+    {
+     "id": "C23",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013.",
+       "reason": "The technician was at the complainant's house at 8:59 AM, which is on the morning of 22 June 2013, and if the bank visit was also that morning, the technician may not have been able to do both, but the exact times are not specified so this is not a direct contradiction.",
+       "relation": "contradicts",
+       "segment_id": "E3.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 106
+      }
+     ],
+     "status": "disputed",
+     "quote": "Bank records obtained later by investigators: the technician was at a bank, doing personal banking, on the morning of 22 June 2013.",
+     "segment_id": "E7.1",
+     "speaker": "bank records",
+     "text": "The technician was at a bank doing personal banking on the morning of 22 June 2013.",
+     "evidence_id": "E7",
+     "where": "para 1",
+     "start": null,
+     "begin": 0,
+     "end": 131
+    },
+    {
+     "id": "C24",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "The complainant's spouse telephoned me at about 9 AM on 22 June 2013.",
+       "reason": "The unit head testifies that the spouse did call at about 9 AM, which directly contradicts the telephone records showing no such call.",
+       "relation": "contradicts",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 69
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E5",
+       "quote": "I did not tell anyone, and did not report it, until about 9:30 AM.",
+       "reason": "The spouse says they did not report the theft to anyone until about 9:30 AM, which makes a call to the unit head at about 9 AM unlikely.",
+       "relation": "contradicts",
+       "segment_id": "E5.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      }
+     ],
+     "status": "disputed",
+     "quote": "Telephone records of the head of the unit, obtained later by investigators: there is no call from the complainant's spouse at about 9 AM on 22 June 2013.",
+     "segment_id": "E8.1",
+     "speaker": "telephone records",
+     "text": "There is no call from the complainant's spouse at about 9 AM on 22 June 2013 in the unit head's telephone records.",
+     "evidence_id": "E8",
+     "where": "para 1",
+     "start": null,
+     "begin": 0,
+     "end": 153
+    },
+    {
+     "id": "C25",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E6",
+       "quote": "I was at home watering my lawn when the call came.",
+       "reason": "The unit head says they were at home watering the lawn when the 9 AM call came, which conflicts with being at a golf tournament that morning.",
+       "relation": "contradicts",
+       "segment_id": "E6.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 50
+      }
+     ],
+     "status": "disputed",
+     "quote": "Golf tournament records: the head of the unit was playing in a tournament on the morning of 22 June 2013.",
+     "segment_id": "E9.1",
+     "speaker": "golf tournament records",
+     "text": "The head of the unit was playing in a golf tournament on the morning of 22 June 2013.",
+     "evidence_id": "E9",
+     "where": "para 1",
+     "start": null,
+     "begin": 0,
+     "end": 105
+    },
+    {
+     "id": "C26",
+     "links": [],
+     "status": "no evidence",
+     "quote": "I designed the mailbox that is seen in earlier photographs of this house.",
+     "segment_id": "E10.2",
+     "speaker": "mailbox designer",
+     "text": "The designer designed the mailbox seen in earlier photographs of this house.",
+     "evidence_id": "E10",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 73
+    },
+    {
+     "id": "C27",
+     "links": [
+      {
+       "assumes": [
+        "The mailbox in the photographs is the same one that was stolen"
+       ],
+       "evidence_id": "E1",
+       "quote": "A police officer valued the mailbox at $375.",
+       "reason": "A police officer's valuation of $375 conflicts with the designer's statement that the model sold for about $150.",
+       "relation": "contradicts",
+       "segment_id": "E1.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 44
+      },
+      {
+       "assumes": [
+        "The mailbox in the photographs is the same one that was stolen"
+       ],
+       "evidence_id": "E2",
+       "quote": "It was a white cast-iron mailbox with a red flag and a shingled roof, worth about $380.",
+       "reason": "The complainant's valuation of about $380 conflicts with the designer's statement that the model sold for about $150.",
+       "relation": "contradicts",
+       "segment_id": "E2.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 87
+      }
+     ],
+     "status": "disputed",
+     "quote": "That model was sold for about $150 in 2013.",
+     "segment_id": "E10.3",
+     "speaker": "mailbox designer",
+     "text": "That model was sold for about $150 in 2013.",
+     "evidence_id": "E10",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 43
+    },
+    {
+     "id": "C28",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E3",
+       "quote": "The man in the recording is thin. The uncle is a thick-set man with hardly any neck.",
+       "reason": "The technician's description of the man as thin contradicts the uncle's claim that the man in the recording is not him, since the uncle is described as thick-set.",
+       "relation": "contradicts",
+       "segment_id": "E3.6",
+       "where": "para 6",
+       "start": null,
+       "begin": 0,
+       "end": 84
+      },
+      {
+       "assumes": [
+        "The spouse can reliably identify the uncle by walk"
+       ],
+       "evidence_id": "E5",
+       "quote": "The man in the recording is the uncle. I know how the uncle walks.",
+       "reason": "The spouse identifies the man in the recording as the uncle, contradicting the uncle's claim that the man is not him.",
+       "relation": "contradicts",
+       "segment_id": "E5.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "assumes": [
+        "The complainant correctly identified the person in the recording"
+       ],
+       "evidence_id": "E2",
+       "quote": "I have watched the recording. The man who takes the mailbox is my uncle.",
+       "reason": "The complainant identifies the man in the recording as the uncle, contradicting the uncle's claim that the man is not him.",
+       "relation": "contradicts",
+       "segment_id": "E2.7",
+       "where": "para 7",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "A man in shorts, a long-sleeved shirt and a cap gets out of a light-coloured sedan and walks to the mailbox.",
+       "reason": "The recording shows a man getting out of a light-coloured sedan, while the uncle says his car is a sports car, not a sedan, which may support the uncle's denial if the car in the recording is his.",
+       "relation": "supports",
+       "segment_id": "E4.2",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 108
+      }
+     ],
+     "status": "disputed",
+     "quote": "The man in the recording is not me. I did not take the mailbox.",
+     "segment_id": "E11.2",
+     "speaker": "uncle",
+     "text": "The uncle says the man in the recording is not him and he did not take the mailbox.",
+     "evidence_id": "E11",
+     "where": "para 2",
+     "start": null,
+     "begin": 0,
+     "end": 63
+    },
+    {
+     "id": "C29",
+     "links": [
+      {
+       "assumes": [],
+       "evidence_id": "E4",
+       "quote": "A man in shorts, a long-sleeved shirt and a cap gets out of a light-coloured sedan and walks to the mailbox.",
+       "reason": "The recording shows a light-coloured sedan, which does not contradict the uncle's claim that his car is a sports car, since a sports car could be light-coloured but the recording does not identify the car as the uncle's.",
+       "relation": "supports",
+       "segment_id": "E4.2",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 108
+      }
+     ],
+     "status": "supported",
+     "quote": "My car is a sports car, not a sedan.",
+     "segment_id": "E11.3",
+     "speaker": "uncle",
+     "text": "The uncle's car is a sports car, not a sedan.",
+     "evidence_id": "E11",
+     "where": "para 3",
+     "start": null,
+     "begin": 0,
+     "end": 36
+    }
+   ],
+   "timeline": {
+    "passages": [
+     {
+      "time": "18:00",
+      "segment_id": "E2.2",
+      "text": "Someone stole the mailbox between about 6 PM on 21 June 2013 and about 5:30 AM on 22 June 2013."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E4.1",
+      "text": "Home security camera, night of 21 June 2013, between about 11:30 PM and midnight. The picture is dark, grainy and black and white."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E4.2",
+      "text": "A man in shorts, a long-sleeved shirt and a cap gets out of a light-coloured sedan and walks to the mailbox."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E4.3",
+      "text": "The man rocks the mailbox, lifts it off its post and puts it on the back seat of the sedan. This takes about 30 seconds."
+     },
+     {
+      "time": "23:30",
+      "segment_id": "E4.4",
+      "text": "The man's face and the number plate cannot be made out."
+     },
+     {
+      "time": "05:30",
+      "segment_id": "E2.2",
+      "text": "Someone stole the mailbox between about 6 PM on 21 June 2013 and about 5:30 AM on 22 June 2013."
+     },
+     {
+      "time": "05:30",
+      "segment_id": "E5.2",
+      "text": "I went out to surf between 5:30 AM and 6 AM on 22 June 2013 and noticed that our mailbox was not there."
+     },
+     {
+      "time": "06:00",
+      "segment_id": "E5.2",
+      "text": "I went out to surf between 5:30 AM and 6 AM on 22 June 2013 and noticed that our mailbox was not there."
+     },
+     {
+      "time": "08:59",
+      "segment_id": "E3.2",
+      "text": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013."
+     },
+     {
+      "time": "09:00",
+      "segment_id": "E6.2",
+      "text": "The complainant's spouse telephoned me at about 9 AM on 22 June 2013."
+     },
+     {
+      "time": "09:00",
+      "segment_id": "E8.1",
+      "text": "Telephone records of the head of the unit, obtained later by investigators: there is no call from the complainant's spouse at about 9 AM on 22 June 2013."
+     },
+     {
+      "time": "09:30",
+      "segment_id": "E5.3",
+      "text": "I did not tell anyone, and did not report it, until about 9:30 AM."
+     },
+     {
+      "time": "13:30",
+      "segment_id": "E1.1",
+      "text": "Theft report. The emergency call from the house came at about 1:30 PM on 22 June 2013."
+     }
+    ],
+    "conflicts": []
+   },
+   "rivals": [
+    {
+     "explanation": "A stranger in a light-coloured sedan took the mailbox during the night. The complainant's spouse later saw the recording and, because the figure was dark and grainy, mistakenly believed the walk resembled the uncle. The technician's description of a thin man fits the stranger, not the thick-set uncle.",
+     "ratings": {
+      "E1": "neutral",
+      "E2": "against",
+      "E3": "for",
+      "E4": "for",
+      "E5": "against",
+      "E6": "neutral",
+      "E7": "neutral",
+      "E8": "neutral",
+      "E9": "neutral",
+      "E10": "neutral",
+      "E11": "for"
+     },
+     "would_settle": "Obtain and examine the uncle's car to determine whether it is a sedan or a sports car, and check whether any light-coloured sedan was registered to or used by someone connected to the uncle."
+    },
+    {
+     "explanation": "A person passing by who noticed the mailbox unattended took it. The security camera captured the act but the image was too poor for reliable identification. The complainant and spouse each saw the recording and independently but mistakenly concluded the figure was the uncle, perhaps because of familiar clothing or gait in a grainy image.",
+     "ratings": {
+      "E1": "neutral",
+      "E2": "against",
+      "E3": "for",
+      "E4": "for",
+      "E5": "against",
+      "E6": "neutral",
+      "E7": "neutral",
+      "E8": "neutral",
+      "E9": "neutral",
+      "E10": "neutral",
+      "E11": "for"
+     },
+     "would_settle": "Have an independent forensic video analyst enhance the CCTV recording and compare the figure's body type, gait and clothing with the uncle's known physical characteristics."
+    },
+    {
+     "explanation": "Someone who had access to a light-coloured sedan took the mailbox, and the technician arrived later and collected the hard drive as part of routine procedure. The technician's bank record shows they were at the bank that morning, which is consistent with their doing personal errands before or around the time they handled the hard drive. The identification of the uncle from the grainy recording was a mistaken identification by the complainant and spouse.",
+     "ratings": {
+      "E1": "neutral",
+      "E2": "against",
+      "E3": "for",
+      "E4": "for",
+      "E5": "against",
+      "E6": "neutral",
+      "E7": "neutral",
+      "E8": "neutral",
+      "E9": "neutral",
+      "E10": "neutral",
+      "E11": "for"
+     },
+     "would_settle": "Check whether the technician's bank visit timing conflicts with the 8:59 AM hard drive seizure, and review the full chain of custody of the recording from the house to the evidence room."
+    }
+   ],
+   "ranking": {
+    "tied": true,
+    "depends_on": [],
+    "doesnt_help": [
+     "E10",
+     "E11",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E7",
+     "E8",
+     "E9"
+    ],
+    "set_aside": [
+     "E1",
+     "E6"
+    ]
+   },
+   "findings": [
+    {
+     "text": "The statement \"The complainant's spouse telephoned me at about 9 AM on 22 June 2013\" (head of police unit) is wrong.",
+     "kind": "contradiction",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E8",
+       "segment_id": "E8.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 76,
+       "end": 152,
+       "quote": "there is no call from the complainant's spouse at about 9 AM on 22 June 2013"
+      },
+      {
+       "evidence_id": "E5",
+       "segment_id": "E5.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 66,
+       "quote": "I did not tell anyone, and did not report it, until about 9:30 AM."
+      },
+      {
+       "evidence_id": "E9",
+       "segment_id": "E9.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 0,
+       "end": 105,
+       "quote": "Golf tournament records: the head of the unit was playing in a tournament on the morning of 22 June 2013."
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E6",
+       "quote": "The complainant's spouse telephoned me at about 9 AM on 22 June 2013.",
+       "segment_id": "E6.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 69
+      }
+     ],
+     "id": "F1",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "3 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 5,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The phone record is a record that could be wrong, but the spouse's own testimony independently confirms no call until about 9:30 AM, so the finding stands without the record.",
+       "corrected_later": "No correction or withdrawal of the head of unit's claim appears anywhere.",
+       "different_occasions": "The call is tied to the morning of 22 June 2013, and the spouse's account covers the same morning, so no different occasion is available.",
+       "fact_or_hearsay": "The head of unit stated the call as fact, not as a guess or plan.",
+       "same_thing": "The phone record, the spouse's testimony and the head of unit's statement all concern the same alleged 9 AM call on 22 June 2013."
+      },
+      "counter_quotes": [],
+      "finding_id": "F1",
+      "reason": "The phone record shows no such call, the spouse says she told no one until about 9:30 AM, and the golf records put the head of unit elsewhere that morning, so the claim of a 9 AM call is wrong.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The statement \"After that call I told Officer 1 to send a technician to the house for the hard drive\" (head of police unit) is wrong.",
+     "kind": "contradiction",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E3",
+       "segment_id": "E3.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 106,
+       "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013."
+      },
+      {
+       "evidence_id": "E8",
+       "segment_id": "E8.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 76,
+       "end": 152,
+       "quote": "there is no call from the complainant's spouse at about 9 AM on 22 June 2013"
+      }
+     ],
+     "questioned": [
+      {
+       "evidence_id": "E6",
+       "quote": "After that call I told Officer 1 to send a technician to the house for the hard drive.",
+       "segment_id": "E6.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 86
+      }
+     ],
+     "id": "F2",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The technician's 8:59 AM time is a record of his own action, and even if slightly off it still precedes the alleged 9 AM call, so the finding does not depend on a doubtful clock.",
+       "corrected_later": "No correction of the head of unit's account appears.",
+       "different_occasions": "The instruction is expressly tied to 'that call', the same 9 AM call, so it cannot be moved to another occasion.",
+       "fact_or_hearsay": "The head of unit stated the instruction as fact.",
+       "same_thing": "The technician's hard-drive seizure and the head of unit's instruction both concern the same hard drive from the same house."
+      },
+      "counter_quotes": [],
+      "finding_id": "F2",
+      "reason": "The technician took the hard drive at 8:59 AM, before the alleged 9 AM call, and the phone record shows no such call, so the instruction said to follow that call cannot be true.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "These do not fit together: \"It was a white cast-iron mailbox with a red flag and a shingled roof, worth about $380\" (Complainant's statements) and \"That model was sold for about $150 in 2013\" (Mailbox designer's statement).",
+     "kind": "dispute",
+     "assumes": [],
+     "questioned": [],
+     "supports": [
+      {
+       "evidence_id": "E2",
+       "quote": "It was a white cast-iron mailbox with a red flag and a shingled roof, worth about $380.",
+       "segment_id": "E2.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 87
+      },
+      {
+       "evidence_id": "E10",
+       "quote": "That model was sold for about $150 in 2013.",
+       "segment_id": "E10.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 43
+      },
+      {
+       "evidence_id": "E1",
+       "segment_id": "E1.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 44,
+       "quote": "A police officer valued the mailbox at $375."
+      }
+     ],
+     "id": "F3",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "No clock or record is in issue; the conflict is between two valuations.",
+       "corrected_later": "Neither valuation was corrected or withdrawn.",
+       "different_occasions": "Both statements concern the same mailbox at the same house in 2013.",
+       "fact_or_hearsay": "Both the complainant and the designer stated their figures as fact.",
+       "same_thing": "The complainant's $380 value and the designer's $150 sale price both concern the same white cast-iron mailbox model."
+      },
+      "counter_quotes": [],
+      "finding_id": "F3",
+      "reason": "A retail sale price of about $150 and a stated worth of about $380 for the same model cannot both be true without an explanation the evidence does not give, so the two documents do not fit together.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is not shown directly",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "A man in shorts, a long-sleeved shirt and a cap took the mailbox from its post and put it on the back seat of a light-coloured sedan, but the recording does not show the man's face or the number plate.",
+     "kind": "event",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E4",
+       "quote": "A man in shorts, a long-sleeved shirt and a cap gets out of a light-coloured sedan and walks to the mailbox.",
+       "segment_id": "E4.2",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 108
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "The man rocks the mailbox, lifts it off its post and puts it on the back seat of the sedan. This takes about 30 seconds.",
+       "segment_id": "E4.3",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 120
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "The man's face and the number plate cannot be made out.",
+       "segment_id": "E4.4",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 55
+      }
+     ],
+     "questioned": [],
+     "id": "F4",
+     "label_before_skeptic": "Inferred",
+     "label": "Inferred",
+     "why": "Only one separate source shows it.",
+     "gate": {
+      "ok": true,
+      "checked": 3,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The recording's time and quality are noted, but the finding only describes what the recording shows, so no clock issue affects it.",
+       "corrected_later": "No correction of the recording description appears.",
+       "different_occasions": "All three quotes describe the same single recorded incident.",
+       "fact_or_hearsay": "The recording is direct evidence, not hearsay.",
+       "same_thing": "The man, the mailbox and the sedan in all three quotes are the same recorded incident."
+      },
+      "counter_quotes": [],
+      "finding_id": "F4",
+      "reason": "The recording directly shows a man in shorts, a long-sleeved shirt and a cap taking the mailbox and placing it on the back seat of a light-coloured sedan, while his face and the number plate cannot be made out.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The complainant and the spouse say the man in the recording is the uncle, but the technician says the man is thin while the uncle is thick-set, and the uncle denies it is him.",
+     "kind": "dispute",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E2",
+       "quote": "I have watched the recording. The man who takes the mailbox is my uncle.",
+       "segment_id": "E2.7",
+       "where": "para 7",
+       "start": null,
+       "begin": 0,
+       "end": 72
+      },
+      {
+       "evidence_id": "E5",
+       "quote": "The man in the recording is the uncle. I know how the uncle walks.",
+       "segment_id": "E5.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 66
+      },
+      {
+       "evidence_id": "E3",
+       "quote": "The man in the recording is thin. The uncle is a thick-set man with hardly any neck.",
+       "segment_id": "E3.6",
+       "where": "para 6",
+       "start": null,
+       "begin": 0,
+       "end": 84
+      },
+      {
+       "evidence_id": "E11",
+       "quote": "The man in the recording is not me. I did not take the mailbox.",
+       "segment_id": "E11.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 63
+      },
+      {
+       "evidence_id": "E4",
+       "segment_id": "E4.2",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 108,
+       "quote": "A man in shorts, a long-sleeved shirt and a cap gets out of a light-coloured sedan and walks to the mailbox."
+      },
+      {
+       "evidence_id": "E11",
+       "segment_id": "E11.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 36,
+       "quote": "My car is a sports car, not a sedan."
+      }
+     ],
+     "questioned": [],
+     "id": "F5",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "5 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 6,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The camera time is not disputed and the finding does not depend on any doubtful clock.",
+       "corrected_later": "No statement was corrected or withdrawn; the uncle's denial is a separate statement, not a correction.",
+       "different_occasions": "All quotes concern the same recorded theft of the mailbox on the night of 21 June 2013.",
+       "fact_or_hearsay": "The complainant and spouse state identification as fact; the technician states the build comparison as fact; the uncle states his denial as fact.",
+       "same_thing": "All quotes concern the same man in the same recording and the same uncle."
+      },
+      "counter_quotes": [],
+      "finding_id": "F5",
+      "reason": "The complainant and spouse identify the man in the recording as the uncle, while the technician describes the man as thin and the uncle as thick-set, and the uncle denies it. The finding accurately reports this conflict without claiming which side is correct.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The technician says they took the hard drive at the house at 8:59 AM, but bank records say the technician was at a bank doing personal banking that morning.",
+     "kind": "dispute",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E3",
+       "quote": "I went to the complainant's house and took the hard drive of the camera system at 8:59 AM on 22 June 2013.",
+       "segment_id": "E3.2",
+       "where": "para 2",
+       "start": null,
+       "begin": 0,
+       "end": 106
+      },
+      {
+       "evidence_id": "E7",
+       "quote": "the technician was at a bank, doing personal banking, on the morning of 22 June 2013.",
+       "segment_id": "E7.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 46,
+       "end": 131
+      },
+      {
+       "evidence_id": "E6",
+       "segment_id": "E6.4",
+       "where": "para 4",
+       "start": null,
+       "begin": 0,
+       "end": 86,
+       "quote": "After that call I told Officer 1 to send a technician to the house for the hard drive."
+      },
+      {
+       "evidence_id": "E8",
+       "segment_id": "E8.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 76,
+       "end": 152,
+       "quote": "there is no call from the complainant's spouse at about 9 AM on 22 June 2013"
+      }
+     ],
+     "questioned": [],
+     "id": "F6",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 5,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The 8:59 AM time in the technician's report is a record that the bank records contradict; the finding rests on that conflict, and the other quotes do not independently establish the technician's location.",
+       "corrected_later": "No correction or withdrawal of the technician's statement appears.",
+       "different_occasions": "Both quotes refer to the morning of 22 June 2013, so they cannot easily be different occasions.",
+       "fact_or_hearsay": "The technician's statement is firsthand; the bank records are documentary evidence.",
+       "same_thing": "Both quotes concern the same technician on the same morning."
+      },
+      "counter_quotes": [],
+      "finding_id": "F6",
+      "reason": "The technician says he took the hard drive at the house at 8:59 AM, while bank records place him at a bank doing personal banking that morning. Both cannot be true without an explanation the evidence does not give.",
+      "unrelated_quotes": [
+       "E6.4",
+       "E8.1"
+      ],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "The unit head says they were at home watering the lawn when the call came, but golf tournament records say the unit head was playing in a tournament that morning.",
+     "kind": "dispute",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E6",
+       "quote": "I was at home watering my lawn when the call came.",
+       "segment_id": "E6.3",
+       "where": "para 3",
+       "start": null,
+       "begin": 0,
+       "end": 50
+      },
+      {
+       "evidence_id": "E9",
+       "quote": "the head of the unit was playing in a tournament on the morning of 22 June 2013.",
+       "segment_id": "E9.1",
+       "where": "para 1",
+       "start": null,
+       "begin": 25,
+       "end": 105
+      }
+     ],
+     "questioned": [],
+     "id": "F7",
+     "label_before_skeptic": "Confirmed",
+     "label": "Confirmed",
+     "why": "2 separate sources show it, and the Skeptic could not break it.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The golf tournament records are a record of the morning; the finding depends on that record conflicting with the unit head's account.",
+       "corrected_later": "No correction or withdrawal of the unit head's statement appears.",
+       "different_occasions": "Both quotes refer to the same morning of 22 June 2013.",
+       "fact_or_hearsay": "The unit head's statement is firsthand; the golf records are documentary evidence.",
+       "same_thing": "Both quotes concern the same unit head on the same morning."
+      },
+      "counter_quotes": [],
+      "finding_id": "F7",
+      "reason": "The unit head says he was at home watering the lawn when the call came, while golf tournament records say he was playing in a tournament that morning. Both cannot be true without an explanation the evidence does not give.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    },
+    {
+     "text": "It is unclear whether the two camera clips the technician handed in are the only relevant recordings, since the system had six cameras and only two were copied.",
+     "kind": "open question",
+     "assumes": [],
+     "supports": [
+      {
+       "evidence_id": "E3",
+       "quote": "I copied the recordings of two of the six cameras. I handed in the clips as evidence on 1 July 2013.",
+       "segment_id": "E3.5",
+       "where": "para 5",
+       "start": null,
+       "begin": 0,
+       "end": 100
+      },
+      {
+       "evidence_id": "E4",
+       "quote": "Home security camera, night of 21 June 2013, between about 11:30 PM and midnight.",
+       "segment_id": "E4.1",
+       "where": "0:00",
+       "start": 0.0,
+       "begin": 0,
+       "end": 81
+      }
+     ],
+     "questioned": [],
+     "id": "F8",
+     "label_before_skeptic": "Unknown",
+     "label": "Unknown",
+     "why": "The evidence does not settle this.",
+     "gate": {
+      "ok": true,
+      "checked": 2,
+      "problems": []
+     },
+     "review": {
+      "checks": {
+       "clock_or_record": "The camera time is not in dispute and does not affect whether other recordings might exist.",
+       "corrected_later": "No correction or withdrawal of the technician's statement appears.",
+       "different_occasions": "The quotes concern the same camera system and the same night.",
+       "fact_or_hearsay": "The technician states as fact that he copied two of six cameras; the recording quote is direct evidence of one camera.",
+       "same_thing": "Both quotes concern the same camera system at the complainant's house."
+      },
+      "counter_quotes": [],
+      "finding_id": "F8",
+      "reason": "The technician copied only two of six cameras, so the evidence does not show whether the other four cameras contained relevant recordings. The finding correctly states that this is unclear.",
+      "unrelated_quotes": [],
+      "verdict": "finding is right",
+      "verdicts": [
+       "finding is right",
+       "finding is right",
+       "finding is right"
+      ]
+     }
+    }
+   ],
+   "cautions": [],
+   "stats": {
+    "quotes_checked": 195,
+    "quotes_rejected": 0
+   },
+   "models": {
+    "main": "vertex/zai-org/glm-5.2-maas",
+    "skeptic": "vertex/deepseek-ai/deepseek-v4.1-flash-maas"
+   },
+   "seconds": 84
+  }
+ }
+]
