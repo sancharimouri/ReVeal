@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://pullthethread.vercel.app">
-  <img src="media/banner.gif" alt="RE:VEAL. A man carries a mailbox to a car at night, a beautiful case file falls apart, and the name RE:VEAL appears." width="100%">
+  <img src="media/banner.gif" alt="The home page of RE:VEAL. A red thread leads through one paper hole after another, past the detective, an officer, witnesses, a camera and a crow with a magnifier." width="100%">
 </a>
 
 <br>
