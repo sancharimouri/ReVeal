@@ -37,6 +37,8 @@ SKEPTIC = obj(reviews=[obj(finding_id="string", checks=obj(**{c: "string" for c 
 _DATE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)? (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:,? \d{4})?", re.I)
 _COUNT = re.compile(r"(?<![\w:.,/₹-])\d+(?![\w:/-]|[.,]\d|\s*[ap]\.?m\b)", re.I)
 
+# "Statement of the guard, recorded on 13 December": a title, not something that can be true or false
+_HEADING = re.compile(r"(?!the\b|i\b)(?:\w+ ){0,5}(?:statement|testimony|report|transcript|deposition) (?:of|by) (?:(?!\b(?:who|which|that|is|was|were|has|had|says|said|to)\b)[^.:])+\.?", re.I)
 _SOURCE = re.compile(r"\b(?:stated|reported|given|told|said|provided|recorded) by\b|\baccording to\b", re.I)
 
 _PEOPLE = r"(owner|guard|manager|staff|employee|worker|neighbour|driver|caterer|complainant|cashier|watchman)"
@@ -46,6 +48,12 @@ _ACCUSES = re.compile(
     r"|\b(thief|culprit|offender|robber|accomplice)\b[^.]{0,20}\b(is|was) (?!(un|not|never|still)\w*)", re.I)
 
 _LYING = re.compile(r"\b(lied|liars?|lying|fabricat\w+|falsif\w+|falsely (accus|claim)\w+|made (it |this |that )?up|cover(ed|ing)?[- ]up|conspir\w+)\b", re.I)
+_DENIES = re.compile(r"\b(is|was) not me\b|\b(isn't|wasn't) me\b|\bI (did not|didn't|never|have not|haven't) "
+                     r"(take|took|taken|steal|stole|stolen|rob(bed)?|break|broke|broken|attack(ed)?|hit|hurt|kill(ed)?|do (it|this|that))\b", re.I)
+_SHIFT = re.compile(r"\bon (duty|shift)\b|\b(my|the|a) shift\b", re.I)
+_NO_BREAK = re.compile(r"\b(whole|entire|never|always|throughout|all night|without (a )?(break|leaving)|did not leave|didn't leave)\b", re.I)
+_ABOUT_DUTY = re.compile(r"\b(duty|shift|roster|attendance|absent|on leave|day off)\b", re.I)
+_IDS = re.compile(r"\s*[(\[](E\d+(\.\d+)?(\s*(,|;|and)\s*)*)+[)\]]")
 _EMPTY = re.compile(r"\bneither supports? nor contradicts?\b|\b(does|do) not directly (contradict|support|address)\b"
                     r"|\b(does|do) not (directly )?establish\b|\bindirect(ly)?\b", re.I)
 
@@ -56,6 +64,11 @@ _NO_SUPPORT = re.compile(r"\b(does|do|did) not (directly )?(confirm|support|corr
 def _shows_nothing(quote: str) -> bool:
     """Whether a passage only says what cannot be seen or heard. That speaks for neither side."""
     return all(_UNSEEN.search(x) for x in re.split(r"(?<=[.!?])\s+", quote.strip()))
+
+
+def _only_a_break(said: str, seen: str) -> bool:
+    """Whether a passage shows one moment away, against a statement about a whole shift that never claimed there was no break."""
+    return bool(_SHIFT.search(said)) and not _NO_BREAK.search(said) and not _ABOUT_DUTY.search(seen)
 
 
 def _accuses(text: str) -> bool:
@@ -159,6 +172,10 @@ def _label(f: dict, checked: dict, review: dict | None, vault: Vault, contradict
     """The label and the reason for it. The Skeptic's review can only lower the result."""
     if _accuses(f["text"]):
         return "Unknown", "It calls a person the offender or a liar. This tool never does that."
+    if f["kind"] == "contradiction" and any(_DENIES.search(q["quote"]) for q in f["questioned"]):
+        return "Unknown", "It calls a person's denial wrong, which would name the offender. This tool never does that."
+    if f["kind"] == "contradiction" and f["questioned"] and f["supports"] and all(_only_a_break(a["quote"], b["quote"]) for a in f["questioned"] for b in f["supports"]):
+        return "Unknown", "A short break does not make a whole shift untrue."
     if not checked["ok"]:
         return "Unknown", "Blocked by the quote gate: " + "; ".join(checked["problems"])
     if f["kind"] == "open question":
@@ -196,7 +213,7 @@ def _counts(text: str) -> set[str]:
 
 def _only_names_a_source(text: str) -> bool:
     """"The time is as stated by the guard" stays true even when the guard was wrong. With its own time or number it is a claim."""
-    return bool(_SOURCE.search(text)) and not gate.details(text) and not _counts(text)
+    return bool(_HEADING.fullmatch(text.strip())) or bool(_SOURCE.search(text)) and not gate.details(text) and not _counts(text)
 
 
 def _middle(readings: list[dict]) -> dict:
@@ -280,8 +297,8 @@ def _status(c: dict, vault: Vault, contradicted: set = frozenset()) -> str:
     separate = {e for e in against if vault.items[e].kind not in NOT_SEPARATE}
     needed = 1 if vault.items[c["evidence_id"]].kind in {"statement", *NOT_SEPARATE} else 2
     settled = len(separate) > 1 and sum(vault.items[e].kind != "statement" for e in separate) >= needed
-    if against:
-        return "contradicted" if settled and not support - against else "disputed"
+    if against:  # calling a denial wrong would name the offender, so that is left to the officer
+        return "contradicted" if settled and not _DENIES.search(c["quote"]) and not support - against else "disputed"
     return "supported" if support else "no evidence"
 
 
@@ -409,6 +426,7 @@ def _run(vault: Vault, ai, progress, pool: ThreadPoolExecutor) -> dict:
             c["links"] = _agreed([real([k for k in links if k["evidence_id"].split(".")[0] != c["evidence_id"]
                                         and not (k["relation"] == "supports" and (k["reason"].lower().startswith("if ")
                                                                                   or _NO_SUPPORT.search(k["reason"])))
+                                        and not (k["relation"] == "contradicts" and _only_a_break(c["quote"], k["quote"]))
                                         and not _EMPTY.search(k["reason"]) and not _shows_nothing(k["quote"])])
                                   for links in judged[c["id"]]])
     contradicted = None
@@ -450,7 +468,7 @@ def _run(vault: Vault, ai, progress, pool: ThreadPoolExecutor) -> dict:
 
     def propose(extra: str = "") -> list[dict]:
         answer = ask("findings", f"{times}Claim board:\n{summary}\n\n{extra}", FINDINGS)
-        return [{"text": f["text"], "kind": f["kind"], "assumes": f["assumes"], "supports": _pieces(f["shown_by"]),
+        return [{"text": _IDS.sub("", f["text"]), "kind": f["kind"], "assumes": f["assumes"], "supports": _pieces(f["shown_by"]),
                  "questioned": _pieces(f["statement_questioned"])} for f in answer["findings"]]
 
     # Contradicted statements were settled above, so code writes those findings, in the statement's own words.

@@ -200,7 +200,7 @@ def test_pictures_go_along_with_their_labels(make):
     assert llm.ask("eyes", "video", "s", "Look.", SCHEMA, pictures=[("Second 3:", b"abc")]) == GOOD
     content = llm.sent[0]["messages"][1]["content"]
     assert content[0]["text"].startswith("Look.") and content[1] == {"type": "text", "text": "Second 3:"}
-    assert content[2]["image_url"]["url"] == "data:image/jpeg;base64,YWJj" and "gemma" in llm.sent[0]["model"]
+    assert content[2]["image_url"]["url"] == "data:image/jpeg;base64,YWJj" and "deepseek" in llm.sent[0]["model"]
 
 
 def heard(*segments):
@@ -217,3 +217,17 @@ def test_speech_comes_back_with_its_seconds_and_silence_is_left_out(make):
 def test_an_answer_without_speech_segments_is_a_failed_step(make):
     with pytest.raises(StepFailed):
         make(httpx.Response(200, json={"text": "hello"})).hear("audio", b"sound")
+
+
+def test_a_local_model_needs_no_key_and_nothing_leaves_the_computer(make):
+    llm = make(reply(GOOD), env={"MAIN_MODEL": "local/muse", "GROQ_API_KEY": ""})
+    assert llm.ask("main", "claims", "s", "u", SCHEMA) == GOOD
+    assert llm.went[0][0] == "127.0.0.1" and llm.sent[0]["model"] == "muse"
+    assert "matches this schema" in llm.sent[0]["messages"][1]["content"] and llm.sent[0]["max_tokens"] == 16000
+    assert llm.sent[0]["chat_template_kwargs"]["enable_thinking"] is False
+
+
+def test_the_eyes_can_be_a_local_model_too(make):
+    llm = make(reply(GOOD), env={"EYES_MODEL": "local/muse"})
+    llm.ask("eyes", "x", "s", "u", SCHEMA, pictures=[("Second 0:", b"jpeg")])
+    assert llm.went[0][0] == "127.0.0.1"

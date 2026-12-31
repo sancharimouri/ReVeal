@@ -15,14 +15,15 @@ from .audit import Audit, sha256
 SERVICES = {
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY"),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY"),
-    # ponytail: the token lasts an hour. A hosted app needs a service account that renews it.
+    # the token lasts an hour. A hosted app renews it, see renew_login in api.py
     "vertex": ("https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/endpoints/openapi", "VERTEX_TOKEN"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
+    "local": ("http://127.0.0.1:8080/v1", None),  # a model on this computer. Nothing leaves it, so no key is needed
 }
 # service/model. The two come from different makers, so they are less likely to share a mistake.
 MAIN = "vertex/zai-org/glm-5.2-maas"
 SKEPTIC = "vertex/deepseek-ai/deepseek-v4.1-flash-maas"
-READERS = {"eyes": "vertex/google/gemma-4-26b-a4b-it-maas", "ears": "groq/whisper-large-v3"}  # they only draft what a person then checks
+READERS = {"eyes": "vertex/deepseek-ai/deepseek-v4.1-flash-maas", "ears": "groq/whisper-large-v3"}  # they only draft what a person then checks
 LONGEST_WAIT = 90  # seconds. A longer wait means the daily limit is used up.
 TYPES = {"string": str, "boolean": bool, "integer": int, "object": dict, "array": list}
 
@@ -70,9 +71,9 @@ class Llm:
         self.http = httpx.Client(timeout=45, transport=transport)  # normal answers take up to 30 seconds
 
     def ask(self, role: str, step: str, system: str, user: str, schema: dict, pictures: list[tuple[str, bytes]] = ()) -> dict:
-        model = self.models.get(role) or READERS[role]
+        model = self.models.get(role) or self.env.get(f"{role.upper()}_MODEL") or READERS[role]
         service, name = model.split("/", 1)
-        if service == "vertex":  # its server forces the format without showing it to the AI, which then often returns an empty list
+        if service in ("vertex", "local"):  # the server forces the format without showing it to the AI, which then often returns an empty list
             user += "\n\nAnswer with one JSON object that matches this schema, and nothing else:\n" + json.dumps(schema)
         content = user if not pictures else [{"type": "text", "text": user}] + [part for label, jpeg in pictures for part in (
             {"type": "text", "text": label}, {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(jpeg).decode()}"}})]
@@ -85,6 +86,9 @@ class Llm:
             if name.startswith(("zai-org/", "deepseek-ai/")):  # these ignore the low setting and think for minutes
                 del body["reasoning_effort"]
                 body["chat_template_kwargs"] = {"enable_thinking": False, "thinking": False}
+        if service == "local":
+            del body["reasoning_effort"]
+            body |= {"max_tokens": 16000, "chat_template_kwargs": {"enable_thinking": False}}
         if service == "openrouter":
             body["provider"] = {"require_parameters": True}  # only hosts that keep to the answer format
         saved = self.cache and Path(self.cache) / f"{sha256(json.dumps(body, sort_keys=True))}.json"
@@ -130,7 +134,7 @@ class Llm:
 
     def _send(self, step: str, service: str, path: str, **what) -> dict:
         url, key_name = SERVICES[service]
-        if not (key := self.env.get(key_name)):
+        if not (key := self.env.get(key_name) if key_name else "none"):
             raise self._failed(step, f"{key_name} is not set")
         if service == "vertex" and not self.env.get("VERTEX_PROJECT"):
             raise self._failed(step, "VERTEX_PROJECT is not set")
@@ -138,7 +142,7 @@ class Llm:
         why, slow = "", 0
         for attempt in range(6):
             try:
-                r = self.http.post(f"{url}/{path}", **what, headers={"Authorization": f"Bearer {key}"})
+                r = self.http.post(f"{url}/{path}", **what, timeout=900 if service == "local" else 45, headers={"Authorization": f"Bearer {key}"})
             except httpx.HTTPError as e:
                 why = f"could not reach the AI service ({type(e).__name__})"
                 self.audit.log("AI service trouble", step=step, why=why)

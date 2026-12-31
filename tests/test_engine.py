@@ -660,6 +660,15 @@ def test_a_reported_sentence_with_its_own_time_is_still_a_claim():
     assert not engine._only_names_a_source("Only I have a key to the shutter lock.")
 
 
+def test_the_heading_of_a_document_is_never_a_claim_that_can_be_wrong():
+    for heading in ("Statement of the night guard of Station Road, recorded on 13 December 2026.", "Statement and sworn testimony of the head of the police unit",
+                    "Written statement of the complainant, 22 June 2013.", "Report and later sworn testimony of the police technician."):
+        assert engine._only_names_a_source(heading), heading
+    for claim in ("Statement of the uncle, who was arrested on 29 June 2013.", "The report of the guard was filed at 23:30.", "Theft report. The call came at 1:30 PM.",
+                  "Bank records obtained later: the technician was at a bank.", "I gave my statement of 12 December to the officer."):
+        assert not engine._only_names_a_source(claim), claim
+
+
 def _skeptic_by_turns(ai, *turns):
     plain, left = ai.ask, list(turns)
 
@@ -748,6 +757,23 @@ def test_nobody_is_called_a_liar(vault, text):
     assert [x["explanation"] for x in engine.run(vault, FakeAI(rivals=rivals))["rivals"]] == ["An outsider", "Someone with a key"]
 
 
+@pytest.mark.parametrize("denial", ["The man in the recording is not me.", "I did not take the mailbox.", "I never stole anything.", "It wasn't me."])
+def test_a_denial_is_never_proven_wrong_because_that_would_name_the_offender(tmp_path, denial):
+    v = Vault(tmp_path / "ev", Audit(tmp_path / "log.jsonl"))
+    for name, kind, text in (("a.txt", "statement", denial), ("b.txt", "video", CCTV), ("c.txt", "audio", CALL)):
+        v.add(name, kind, text, "", True)
+    against = [_link("contradicts", "E2", CCTV), _link("contradicts", "E3", CALL)]
+    claim = {"segment_id": "E1.1", "speaker": "uncle", "text": denial, "quote": denial}
+    assert _status_with(v, *against, claim=claim) == "disputed"
+    f = finding("The uncle's account is wrong.", "contradiction", [q("E2", CCTV), q("E3", CALL)], [q("E1", denial)])
+    assert labels(engine.run(v, FakeAI([f], claims=[claim], links=[]))) == ["Unknown"]
+
+
+def test_other_statements_with_not_in_them_can_still_be_proven_wrong(vault):
+    never_left = {"segment_id": "E3.3", "speaker": "guard", "text": "never left", "quote": GUARD_WORD}
+    assert _status_with(vault, _link("contradicts", "E4", CCTV), _link("contradicts", "E5", CALL), claim=never_left) == "contradicted"
+
+
 @pytest.mark.parametrize("reason", ["The owner locked it earlier, but this does not confirm the time or manner of entry.",
                                     "Consistent with a key being used, but it does not directly confirm who had it."])
 def test_support_that_admits_it_confirms_nothing_is_not_support(vault, reason):
@@ -787,3 +813,24 @@ def test_an_open_question_that_hides_a_clash_with_a_record_is_written_as_a_clash
     # It stays a question when only another person says otherwise, or when the record is not quoted.
     assert run(ask(q("E3", GUARD_WORD), q("E2", KEY)), _link("contradicts", "E2", KEY))[0]["kind"] == "open question"
     assert run(ask(q("E3", GUARD_WORD)), _link("contradicts", "E4", empty))[0]["kind"] == "open question"
+
+
+@pytest.mark.parametrize("said, record, status", [
+    ("I was on duty from 10 PM to 6 AM.", "The guard's chair is empty at 22:41.", "no evidence"),
+    ("I was on duty from 10 PM to 6 AM and never left.", "The guard's chair is empty at 22:41.", "contradicted"),
+    ("I was on duty from 10 PM to 6 AM.", "Duty roster: the guard was absent that night.", "contradicted"),
+])
+def test_a_short_break_does_not_make_a_shift_untrue(tmp_path, said, record, status):
+    v = Vault(tmp_path / "ev", Audit(tmp_path / "log.jsonl"))
+    for name, kind, text in (("a.txt", "statement", said), ("b.txt", "video", record), ("c.txt", "document", record)):
+        v.add(name, kind, text, "", True)
+    claim = {"segment_id": "E1.1", "speaker": "guard", "text": "on duty the whole time", "quote": said}
+    assert _status_with(v, _link("contradicts", "E2", record), _link("contradicts", "E3", record), claim=claim) == status
+    f = finding("The guard was not on duty.", "contradiction", [q("E2", record), q("E3", record)], [q("E1", said)])
+    result = engine.run(v, FakeAI([f], claims=[claim], links=[]))
+    assert (labels(result)[-1] == "Unknown") == (status == "no evidence")
+
+
+def test_internal_numbers_are_not_shown_to_the_reader(vault):
+    f = finding("The guard (E3.4, E3.5) and the FIR (E1) disagree with the recording [E4.2].", "dispute", [q("E4", CCTV), q("E5", CALL)], [])
+    assert "The guard and the FIR disagree with the recording." in [x["text"] for x in engine.run(vault, FakeAI([f]))["findings"]]
