@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 import json
 import time
 from pathlib import Path
@@ -46,7 +47,12 @@ def finish(web):
     raise AssertionError("the run never finished")
 
 
+def sign_in(web, name="SI Das"):
+    return web.post("/api/officer", json={"name": name}).status_code
+
+
 def live(web, code="right-code"):
+    sign_in(web)
     return web.post("/api/run", json={"mode": "live", "code": code})
 
 
@@ -104,7 +110,7 @@ def test_the_case_is_still_there_after_a_restart(web):
     web.post("/api/evidence/letter")
     live(web)
     finish(web)
-    web.post("/api/findings/F1/decision", json={"decision": "accepted", "officer": "SI Das", "note": ""})
+    web.post("/api/findings/F1/decision", json={"decision": "accepted", "note": ""})
     api.open_cases.clear()
     case = web.get("/api/case").json()
     assert len(case["evidence"]) == 7 and case["result"]["findings"][0]["id"] == "F1" and case["decisions"]["F1"]["officer"] == "SI Das"
@@ -215,6 +221,15 @@ def test_a_recording_can_be_played_from_any_second_and_only_from_the_own_case(we
     assert web.get("/api/evidence/E1/media").status_code == 404 and invented(app).get("/api/evidence/E7/media").status_code == 404
 
 
+def test_a_picture_needs_a_name_but_no_times(web, reader):
+    assert lock(web, "The lock is broken.\n\nA tool lies on the floor.", name="door.png", person=" ").status_code == 400
+    assert lock(web, " ", name="door.png").status_code == 400
+    assert lock(web, "The lock is broken.\n\nA tool lies on the floor.", name="door.png").status_code == 200
+    item = web.get("/api/case").json()["evidence"][-1]
+    assert item["kind"] == "photo" and item["media"] and len(item["segments"]) == 2 and item["clock_checked"] is True
+    assert web.get("/api/evidence/E7/media").headers["content-type"] == "image/png"
+
+
 def test_the_invented_case_ships_with_its_two_recordings(web):
     assert [e["id"] for e in web.get("/api/case").json()["evidence"] if e["media"]] == ["E4", "E5"]
     assert all(web.get(f"/api/evidence/{e}/media").status_code == 200 for e in ("E4", "E5"))
@@ -279,6 +294,7 @@ def _save(web, result=RESULT):
 def test_the_saved_run_needs_no_code_and_says_that_it_is_saved(web):
     _save(web)
     assert web.get("/api/case").json()["saved"] is True
+    sign_in(web)
     assert web.post("/api/run", json={"mode": "saved"}).status_code == 200
     assert web.get("/api/case").json()["result"]["mode"] == "saved"
 
@@ -287,6 +303,7 @@ def test_a_saved_run_is_only_offered_for_exactly_the_same_evidence(web):
     _save(web)
     web.post("/api/evidence/letter")
     assert web.get("/api/case").json()["saved"] is False
+    sign_in(web)
     assert web.post("/api/run", json={"mode": "saved"}).status_code == 404
 
 
@@ -300,12 +317,34 @@ def test_new_evidence_marks_the_result_as_out_of_date(web):
 
 # --- the officer -----------------------------------------------------------
 
+def test_a_case_is_only_opened_under_a_name(web, app):
+    _save(web)
+    run = lambda: web.post("/api/run", json={"mode": "saved"}).status_code
+    assert run() == 400 and web.post("/api/run", json={"mode": "live", "code": "right-code"}).status_code == 400
+    assert sign_in(web, "  ") == 400 and sign_in(web, "x" * 81) == 422 and run() == 400
+    assert sign_in(web, " SI Das ") == 200 and run() == 200
+    api.open_cases.clear()  # as after a restart of the server
+    assert web.get("/api/case").json()["officer"] == "SI Das" and invented(app).get("/api/case").json()["officer"] == ""
+
+
+def test_a_change_of_officer_is_logged_and_earlier_decisions_keep_their_name(web):
+    live(web), finish(web)
+    web.post("/api/findings/F1/decision", json={"decision": "accepted"})
+    sign_in(web, "SI Roy"), sign_in(web, "SI Roy")
+    log = [e for e in web.get("/api/log").json()["entries"] if e["event"] == "officer signed in"]
+    assert [(e["officer"], e["before"]) for e in log] == [("SI Das", ""), ("SI Roy", "SI Das")]
+    case = web.get("/api/case").json()
+    assert case["officer"] == "SI Roy" and case["decisions"]["F1"]["officer"] == "SI Das"
+    web.post("/api/restart")
+    assert web.get("/api/case").json()["officer"] == ""
+
+
 def test_the_officer_decides_and_it_is_logged_with_the_name(web):
     live(web)
     finish(web)
-    put = lambda f, **d: web.post(f"/api/findings/{f}/decision", json={"officer": "SI Das", "note": "", **d}).status_code
+    put = lambda f, **d: web.post(f"/api/findings/{f}/decision", json={"note": "", **d}).status_code
     assert put("F1", decision="rejected", note="Only one camera") == 200
-    assert put("F9", decision="accepted") == 404 and put("F1", decision="maybe") == 422 and put("F1", decision="accepted", officer=" ") == 400
+    assert put("F9", decision="accepted") == 404 and put("F1", decision="maybe") == 422
     assert web.get("/api/case").json()["decisions"]["F1"]["note"] == "Only one camera"
     assert any(e["event"] == "officer decided" and e["officer"] == "SI Das" for e in web.get("/api/log").json()["entries"])
 
@@ -313,10 +352,34 @@ def test_the_officer_decides_and_it_is_logged_with_the_name(web):
 def test_a_new_result_starts_without_old_decisions(web):
     live(web)
     finish(web)
-    web.post("/api/findings/F1/decision", json={"decision": "accepted", "officer": "SI Das", "note": ""})
+    web.post("/api/findings/F1/decision", json={"decision": "accepted", "note": ""})
     live(web)
     finish(web)
     assert web.get("/api/case").json()["decisions"] == {}
+
+
+# --- the officer's own words about the case --------------------------------
+
+def describe(web, **change):
+    return web.post("/api/about", json={"title": " Shutter theft, Malda ", "notice": "Reported on 13 December.", **change})
+
+
+def test_the_officer_writes_the_title_and_the_description(web, app):
+    assert describe(web).status_code == 400  # nobody has signed in yet
+    sign_in(web)
+    assert describe(web).status_code == 200
+    api.open_cases.clear()  # as after a restart of the server
+    case = web.get("/api/case").json()
+    assert (case["title"], case["notice"], case["written_by"]) == ("Shutter theft, Malda", "Reported on 13 December.", "SI Das")
+    entry = next(e for e in web.get("/api/log").json()["entries"] if e["event"] == "case described")
+    assert entry["title"] == "Shutter theft, Malda" and entry["officer"] == "SI Das"
+    assert invented(app).get("/api/case").json()["written_by"] == ""
+
+
+@pytest.mark.parametrize("change", [{"title": " "}, {"title": "x" * 121}, {"notice": "x" * 601}])
+def test_a_description_needs_a_title_and_stays_short(web, change):
+    sign_in(web)
+    assert describe(web, **change).status_code in (400, 422) and web.get("/api/case").json()["written_by"] == ""
 
 
 # --- next steps, log -------------------------------------------------------
@@ -360,6 +423,7 @@ def test_old_cases_are_cleared_so_the_disk_cannot_fill_up(app, monkeypatch):
 def test_the_saved_runs_that_ship_fit_the_demo_case_with_and_without_the_letter(web, monkeypatch):
     monkeypatch.setattr(api, "SAVED", api.ROOT / "demo" / "saved_runs.json")
     for findings_at_least in (5, 5):
+        sign_in(web)
         assert web.post("/api/run", json={"mode": "saved"}).status_code == 200
         case = web.get("/api/case").json()
         assert len(case["result"]["findings"]) >= findings_at_least and not case["stale"]
@@ -367,3 +431,126 @@ def test_the_saved_runs_that_ship_fit_the_demo_case_with_and_without_the_letter(
         quotes = [q for f in case["result"]["findings"] for q in f["supports"] + f["questioned"]]
         assert quotes and all(segments[q["segment_id"]][q["begin"]:q["end"]] == q["quote"] for q in quotes)
         web.post("/api/evidence/letter")
+
+
+# --- looking ahead ----------------------------------------------------------
+
+AHEAD = {"missing": {"items": [{"id": "M1", "what": "The call record"}], "dropped": 0}, "scenarios": {"items": [], "dropped": 0}}
+
+
+def test_doubting_a_document_needs_no_ai_and_leaves_the_result_alone(web):
+    assert web.get("/api/without?doubted=E4").status_code == 404  # nothing analysed yet
+    live(web), finish(web)
+    before = web.get("/api/case").json()["result"]
+    answer = web.get("/api/without?doubted=E4,E99").json()
+    assert set(answer) == {"claims", "findings"} and "F1" in answer["findings"]
+    assert [s["after"] for s in web.get("/api/history").json()["story"]] == [e["id"] for e in web.get("/api/case").json()["evidence"]]
+    assert web.get("/api/case").json()["result"] == before
+
+
+def test_a_failed_look_ahead_does_not_cost_the_result(app, monkeypatch, tmp_path):
+    monkeypatch.undo()
+    monkeypatch.setattr(api.engine, "run", lambda *a: dict(RESULT))
+    def broken(*a):
+        raise StepFailed("missing: no answer")
+    monkeypatch.setattr(api.ahead, "look", broken)
+    result = api.investigate(None, api.Audit(tmp_path / "l.jsonl"), lambda step: None)
+    assert result["findings"] and result["ahead"] == {"problem": "missing: no answer"}
+
+
+def test_the_officers_own_what_if_needs_the_code_and_is_kept(web, monkeypatch):
+    monkeypatch.setattr(api, "investigate", lambda *a: {**RESULT, "ahead": AHEAD})
+    monkeypatch.setattr(api.ahead, "scenarios", lambda vault, result, ai, asked: {"items": [{"id": "S1", "title": "x", "asked": asked}], "dropped": 0})
+    ask = lambda code, text="What if the clock was slow?": web.post("/api/whatif", json={"code": code, "text": text})
+    assert ask("right-code").status_code == 404
+    live(web), finish(web)
+    assert ask("wrong").status_code == 403 and ask("right-code", "  ").status_code == 400
+    assert ask("right-code").json()["added"] == 1 and ask("right-code").json()["added"] == 1
+    kept = web.get("/api/case").json()["result"]["ahead"]["scenarios"]["items"]
+    assert [s["id"] for s in kept] == ["S2", "S1"] and not api.live["busy"].locked()
+
+
+def test_an_officer_can_note_what_became_of_missing_evidence(web, monkeypatch):
+    monkeypatch.setattr(api, "investigate", lambda *a: {**RESULT, "ahead": AHEAD})
+    live(web), finish(web)
+    say = lambda which, state: web.post(f"/api/missing/{which}", json={"state": state}).status_code
+    assert say("M1", "asked for") == 200 and say("M9", "found") == 404 and say("M1", "guilty") == 422
+    assert web.get("/api/case").json()["decisions"]["M1"] == {"state": "asked for", "officer": "SI Das"}
+    assert any(e["event"] == "missing evidence noted" for e in web.get("/api/log").json()["entries"])
+
+
+def test_the_home_page_and_the_case_room_have_their_own_addresses(tmp_path):
+    for name in ("index", "case"):
+        (tmp_path / f"{name}.html").write_text(name)
+    assert [api.page(p, tmp_path).name for p in ("", "case", "case/", "anything", "../secret")] == ["index.html", "case.html", "case.html", "index.html", "index.html"]
+
+
+@pytest.mark.skipif(not api.SITE.exists(), reason="the website has not been built")
+def test_a_browser_always_asks_for_the_newest_page(app):
+    assert TestClient(app).get("/case").headers["cache-control"] == "no-cache"
+
+
+def google_account():
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    key = rsa.generate_private_key(65537, 2048).private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    return json.dumps({"type": "service_account", "client_email": "a@b.example", "private_key": key, "private_key_id": "1", "token_uri": "https://oauth2.example/token"})
+
+
+def google_answers(status, *tokens):
+    calls = []
+
+    def request(url, **_):
+        calls.append(url)
+        body = {"access_token": tokens[len(calls) - 1], "expires_in": 3600} if status == 200 else {"error": "invalid_grant"}
+        return type("Answer", (), {"status": status, "headers": {}, "data": json.dumps(body).encode()})()
+    return request, calls
+
+
+def test_a_hosted_app_renews_its_google_login_before_the_hour_is_over(monkeypatch):
+    monkeypatch.setattr(api, "google_login", None)
+    env = {"GOOGLE_LOGIN": google_account()}
+    request, calls = google_answers(200, "first", "second")
+    api.renew_login(env, request)
+    api.renew_login(env, request)
+    assert (env["VERTEX_TOKEN"], len(calls)) == ("first", 1)
+    api.google_login.expiry -= api.timedelta(minutes=51)
+    api.renew_login(env, request)
+    assert (env["VERTEX_TOKEN"], len(calls)) == ("second", 2)
+
+
+def test_a_failed_login_keeps_the_app_alive_and_never_logs_the_key(monkeypatch, caplog):
+    monkeypatch.setattr(api, "google_login", None)
+    for account in (google_account(), "not json at all, secret-words"):
+        env = {"GOOGLE_LOGIN": account, "VERTEX_TOKEN": "old"}
+        api.renew_login(env, google_answers(400)[0])
+        assert env["VERTEX_TOKEN"] == "old"
+    assert "Google login" in caplog.text and "PRIVATE" not in caplog.text and "secret-words" not in caplog.text
+
+
+def test_on_google_cloud_the_server_uses_its_own_login_without_a_key(monkeypatch):
+    class Own:
+        expiry = token = None
+        def refresh(self, ask): self.token, self.expiry = "own", datetime.now(UTC).replace(tzinfo=None) + timedelta(hours=1)
+    asked = []
+    monkeypatch.setattr(api, "google_login", None)
+    monkeypatch.setattr(api.google.auth, "default", lambda scopes: asked.append(scopes) or (Own(), "a-project"))
+    env = {"K_SERVICE": "reveal"}
+    api.renew_login(env)
+    api.renew_login(env)
+    assert env["VERTEX_TOKEN"] == "own" and len(asked) == 1
+
+
+def test_without_a_google_account_the_given_token_is_used():
+    env = {"VERTEX_TOKEN": "mine"}
+    api.renew_login(env)
+    assert env == {"VERTEX_TOKEN": "mine"}
+
+
+def test_every_live_turn_starts_with_a_fresh_login(web, monkeypatch):
+    sign_in(web)
+    done = []
+    monkeypatch.setattr(api, "renew_login", lambda: done.append(1))
+    web.post("/api/run", json={"mode": "live", "code": "right-code"})
+    finish(web)
+    assert done == [1]

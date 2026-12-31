@@ -3,7 +3,14 @@ name = "reveal"
 version = "0.1.0"
 description = "An investigation workspace that has to prove every finding"
 requires-python = ">=3.12"
-dependencies = ["fastapi", "uvicorn", "httpx", "python-multipart", "lodge-verbatim"]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "python-multipart",
+    "lodge-verbatim",
+    "google-auth[requests]>=2.63.7",
+]
 
 [dependency-groups]
 dev = ["pytest"]
