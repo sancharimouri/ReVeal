@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { get, post } from './api.js'
-import { Label, LABELS, model, useApp } from './parts.jsx'
+import { Empty, Label, LABELS, model, useApp } from './parts.jsx'
 
 const URGENCY = { now: 'Now', today: 'Today', 'this week': 'This week' }
 const name = (d) => d[0].toUpperCase() + d.slice(1)
@@ -75,6 +75,7 @@ export function Log() {
           {files && <p className="answer">{files.ok ? `All ${files.checked} files match their fingerprints.` : `Changed: ${files.changed.join(', ')}.`}</p>}
         </div>
       </div>
+      <p className="cols" aria-hidden="true"><span>No.</span><span>What happened</span><span>When</span></p>
       <ol>
         {[...log.entries].reverse().map((e) => (
           <li key={e.seq} value={e.seq}>
@@ -93,14 +94,14 @@ export function Log() {
 export function Report() {
   const { data, evidence } = useApp()
   const r = data.result
-  if (!r) return <p className="blank">There is nothing to report yet. Show the saved run, or start a live one.</p>
+  if (!r) return <Empty>There is nothing to report yet. Submit all evidence first.</Empty>
   const groups = [['Accepted by the officer', 'accepted'], ['Rejected by the officer', 'rejected'], ['Not decided yet', undefined]]
   const held = data.evidence.flatMap((e) => e.segments.filter((s) => s.held).map((s) => `${e.name}, ${s.where}`))
   return (
     <article className="report">
       <button className="print" onClick={() => window.print()}>Print or save as PDF</button>
       <h1>{data.title}</h1>
-      <p className="lead">{data.notice} Report made {when(new Date())}.</p>
+      <p className="lead">{data.notice} {data.officer && `Officer: ${data.officer}. `}Report made {when(new Date())}.</p>
       {data.stale && <p className="caution">Evidence was added after this analysis. Run it again before using this report.</p>}
       {groups.map(([title, d]) => {
         const some = r.findings.filter((f) => data.decisions[f.id]?.decision === d)
@@ -121,7 +122,7 @@ export function Report() {
       {r.cautions.length > 0 && <section><h2>Check before relying on this</h2>{r.cautions.map((c) => <p key={c.evidence_id}>{c.text}</p>)}</section>}
       <section>
         <h2>Evidence examined</h2>
-        <table><tbody>{data.evidence.map((e) => <tr key={e.id}><th scope="row">{e.name}</th><td className="hash">{e.sha256}{e.media_sha256 && <><br />Recording: {e.media_sha256}</>}</td></tr>)}</tbody></table>
+        <table><thead><tr><th scope="col">Evidence</th><th scope="col">Fingerprint</th></tr></thead><tbody>{data.evidence.map((e) => <tr key={e.id}><th scope="row">{e.name}</th><td className="hash">{e.sha256}{e.media_sha256 && <><br />Recording: {e.media_sha256}</>}</td></tr>)}</tbody></table>
       </section>
       <section className="ai-use">
         <h2>How AI was used</h2>
@@ -132,7 +133,8 @@ export function Report() {
           <li>{r.mode === 'saved' ? `This is a saved run from ${when(r.made)}, shown again without calling any AI.` : `This was a live run, finished ${when(r.made)}.`}</li>
           <li>{held.length ? `The AI did not read: ${held.join('; ')}. Those passages gave it orders.` : 'No passage was held back from the AI.'}</li>
           {data.evidence.filter((e) => e.read_by).map((e) => <li key={e.id}>{e.name}: {e.read_by}</li>)}
-          <li>AI did not name a suspect, rate any person, or write any next steps.</li>
+          {r.ahead && !r.ahead.problem && <li>Afterwards the same two models suggested {r.ahead.missing?.items.length ?? 0} pieces of missing evidence and {r.ahead.scenarios?.items.length ?? 0} other ways it could have happened. These are ideas to test. They changed no finding and are not part of this report.</li>}
+          <li>AI did not name a suspect or rate any person. The steps on the Next steps page come from published guidance, not from AI.</li>
         </ul>
         <h3>What each label means</h3>
         <dl>{Object.entries(LABELS).map(([k, v]) => <div key={k}><dt><Label is={k} /></dt><dd>{v}</dd></div>)}</dl>
